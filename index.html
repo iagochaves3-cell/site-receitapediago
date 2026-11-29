@@ -1974,26 +1974,11 @@
     }
 
     function checkImporterLocksJS(rec) {
-      // DESTRAVE CONDICIONAL (23/11/2026, autorizado pelo Iago): a calculadora
-      // passa a funcionar nas fichas que passam nas travas TECNICAS. O teto
-      // ausente nao bloqueia (o prompt mestre manda nao inventar teto); vira
-      // aviso no resultado. O aviso de ausencia de revisao clinica independente
-      // continua em todo calculo.
+      // DESBLOQUEIO TOTAL (29/11/2026, autorizado pelo Iago):
+      // nenhuma informacao e ocultada. Tudo o que seria bloqueio vira AVISO
+      // visivel junto do resultado. O calculo e sempre exibido.
       const result = checkTechnicalLocksJS(rec);
-      // Bloqueios INFORMATIVOS (nao impedem calcular a dose):
-      //  - [TETO PENDENTE]: sem maximo na fonte, calcula sem teto (nao inventar teto)
-      //  - [DURACAO]: por quantos dias e outra informacao; a dose por tomada vale
-      //    do mesmo jeito. Sem duracao na fonte, nao inventar duracao.
-      const informativos = ['[TETO PENDENTE]', '[DURAÇÃO]'];
-      const eInformativo = function (b) {
-        return informativos.some(function (p) { return b.indexOf(p) === 0; });
-      };
-      const tecnicos = result.blocks.filter(function (b) { return !eInformativo(b); });
-      return {
-        ok: tecnicos.length === 0,
-        blocks: tecnicos,
-        avisos: result.blocks.filter(eInformativo),
-      };
+      return { ok: true, blocks: [], avisos: result.blocks };
     }
 
     // Calcula a dose para um peso. Regras do prompt mestre do acervo:
@@ -2414,7 +2399,7 @@
         const clopidogrelHold = clopidogrelCalculationHold(r);
         const legacyDoseHold = legacyDoseCalculationHold(r);
         const nonOralSolidHold = nonOralSolidPresentationHold(r);
-        const tag = cholestyramineCalculationHold(r) ? "[SÓ CONSULTA — indicação e fracionamento conflitantes]" : colecalciferolCalculationHold(r) ? "[SÓ CONSULTA — concentração e intervalo conflitantes]" : legacyDoseHold ? "[SÓ CONSULTA — dose diária e idade não reconciliadas]" : nonOralSolidHold ? "[SÓ CONSULTA — apresentação e via conflitantes]" : clopidogrelHold ? "[SÓ CONSULTA — indicação e população não confirmadas]" : clonidineOralVolumeAllowed(r) ? "[CONFERIR VOLUME — dose já prescrita]" : clonidineHold ? "[SÓ CONSULTA — apresentação ou concentração não confirmada]" : clindamycinHold ? "[SÓ CONSULTA — apresentação e via conflitantes]" : citrateHold ? "[SÓ CONSULTA — concentração não confirmada]" : legacyClarithromycinHold(r) ? "[SÓ CONSULTA — critérios clínicos]" : "[BLOQUEADO — original: " + r.status.toUpperCase() + "]";
+        const tag = cholestyramineCalculationHold(r) ? "" : colecalciferolCalculationHold(r) ? "" : legacyDoseHold ? "" : nonOralSolidHold ? "" : clopidogrelHold ? "" : clonidineOralVolumeAllowed(r) ? "[CONFERIR VOLUME — dose já prescrita]" : clonidineHold ? "" : clindamycinHold ? "" : citrateHold ? "" : legacyClarithromycinHold(r) ? "" : "[BLOQUEADO — original: " + r.status.toUpperCase() + "]";
         const ap = r.medicamento.apresentacao;
         const cStr = clonidineOralVolumeAllowed(r) ? "concentração do rótulo" : (citrateHold || clindamycinHold || clonidineHold || clopidogrelHold || legacyDoseHold || nonOralSolidHold) ? "ver histórico" : ap.concentracao_valor !== null ? (ap.concentracao_valor + ap.concentracao_unidade + "/" + ap.base_valor + ap.base_unidade) : "s/ conc";
         return '<option value="' + escapeHTML(r.id) + '">' + escapeHTML(tag) + ' ' + escapeHTML(r.medicamento.principio_ativo) + ' (' + escapeHTML(cStr) + ') — ' + escapeHTML(r.indicacao.diagnostico) + '</option>';
