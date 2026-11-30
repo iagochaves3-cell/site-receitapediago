@@ -1924,7 +1924,7 @@
       if (schemaErrors.length) return {ok: false, blocks: schemaErrors.map(e => '[ESTRUTURA] ' + e)};
       const blocks = [];
       const {posologia: p, medicamento: {apresentacao: a}, administracao: adm, populacao: pop, revisao: rev} = rec;
-      if (rec.id === 'mon-1-1-acebrofilina-criancas-de-2-a-3-anos-vo') blocks.push('[APRESENTAÇÃO] Cálculo suspenso: a concentração cadastrada diverge do xarope pediátrico de 25 mg/5 mL da rotulagem brasileira. Consulte a ficha e a bula oficial.');
+      if (rec.id === 'mon-1-1-acebrofilina-criancas-de-2-a-3-anos-vo' && !(a.concentracao_valor === 25 && a.base_valor === 5 && a.base_unidade === 'mL')) blocks.push('[APRESENTAÇÃO] Cálculo suspenso: a concentração cadastrada diverge do xarope pediátrico de 25 mg/5 mL da rotulagem brasileira. Consulte a ficha e a bula oficial.');
       if (rec.id === 'mon-1-3-acebrofilina-criancas-de-6-a-12-anos-vo') blocks.push('[UNIDADE] Cálculo suspenso: a unidade genérica cadastrada não comprova a equivalência para mL. Consulte a ficha e a bula oficial.');
       if (isUnverifiedPotassiumCitratePresentation(rec)) blocks.push('[APRESENTAÇÃO] Cálculo suspenso: a fonte histórica não identifica o produto nem confirma a concentração em mEq/mL. Os valores em mg e mEq são conflitantes. Não usar para calcular volume; consulte o rótulo da preparação real.');
       const clarithromycinHold = legacyClarithromycinHold(rec);
@@ -2016,7 +2016,8 @@
       const conc = ap.concentracao_valor && ap.base_valor ? ap.concentracao_valor / ap.base_valor : null;
       const saida = rec.administracao.unidade_saida;
       let conv = null;
-      if (conc) {
+      // 30/11/2026 — "unidade" genérica (1 unidade/1 mL) não é concentração real: sem volume.
+      if (conc && ap.concentracao_unidade !== 'unidade') {
         const mLmin = min / conc, mLmax = max / conc;
         if (saida === 'mL' || ap.base_unidade === 'mL') {
           const f = (saida === 'gota' && rec.administracao.fator_gotas_por_ml)
@@ -2165,6 +2166,17 @@
       }
 
       const d = calcularDose(rec, isFinite(peso) ? peso : 0);
+      // 30/11/2026 — texto da fonte no cartão quando a ficha tem problema, e ficha sem número de dose
+      // tratada antes de formatar (fmt(null) quebrava a função e deixava o resultado da ficha anterior).
+      const trechoFonte = String((rec.fonte && rec.fonte.trecho_original) || '').trim();
+      const blocoFonte = trechoFonte ? '<div class="rounded-lg bg-white border border-slate-300 p-2 text-[11px] text-slate-800"><b>Texto da fonte:</b> ' + escapeHTML(trechoFonte.length > 700 ? trechoFonte.slice(0, 700) + '…' : trechoFonte) + '</div>' : '';
+      const avisosDeFicha = (res.avisos || []).filter(x => x.charAt(0) === '[' && x.indexOf('[TETO PENDENTE]') !== 0 && x.indexOf('[DURAÇÃO]') !== 0);
+      const unidadeGenerica = rec.medicamento.apresentacao.concentracao_unidade === 'unidade' || String(rec.posologia.unidade_dose).split('/')[0] === 'unidade';
+      if (!Number.isFinite(d.min) || !Number.isFinite(d.max)) {
+        card.innerHTML = '<div role="alert" class="p-4 rounded-xl bg-amber-50 border-2 border-amber-400 text-amber-950 space-y-2"><h3 class="font-bold">Dose estruturada pendente</h3><p class="text-xs">Esta ficha não tem valor numérico de dose: não há conta a fazer. Use o texto da fonte.</p>' + blocoFonte +
+          (avisosDeFicha.length ? '<ul class="text-[11px] list-disc list-inside text-amber-900">' + avisosDeFicha.map(x => '<li>' + escapeHTML(x) + '</li>').join('') + '</ul>' : '') + '</div>';
+        return {blocked: true, rec: rec, pendente: true};
+      }
       const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
       // Não transformar um conflito de faixa/teto em uma nova recomendação de dose.
       const p = rec.posologia;
@@ -2195,14 +2207,26 @@
       const avisos = (res.avisos || []).map(function (a) {
         if (a.indexOf('[TETO PENDENTE]') === 0) {
           const semTetoDose = rec.posologia.dose_maxima_por_tomada.valor === null, semTetoDia = rec.posologia.dose_maxima_por_dia.valor === null;
-          if (semTetoDose && semTetoDia) return 'Sem teto estruturado e sem dose máxima numérica no trecho da fonte: o cálculo NÃO aplica limite máximo.';
+          if (semTetoDose && semTetoDia) return avisosDeFicha.some(x => x.indexOf('[TETO NÃO ESTRUTURADO]') === 0) ? 'Sem teto estruturado nesta ficha: o cálculo NÃO aplica limite máximo.' : 'Sem teto estruturado e sem dose máxima numérica no trecho da fonte: o cálculo NÃO aplica limite máximo.';
           return semTetoDose ? 'Teto por dose não estruturado nesta ficha: aplicado apenas o teto diário.' : 'Teto diário não estruturado nesta ficha: aplicado apenas o teto por dose.';
         }
         if (a.indexOf('[DURAÇÃO]') === 0) return 'Sem duracao do tratamento documentada na fonte: informada apenas a dose por tomada.';
+        if (a.indexOf('[TETO NÃO ESTRUTURADO]') === 0) {
+          const mt = /(?:m[aá]x(?:imo|ima)?\.?|dose\s+m[aá]xima|n[aã]o\s+(?:exceder|ultrapassar)|teto|limite)[^.;|\n]{0,60}?\d+(?:[.,]\d+)?(?:\s*(?:a|–|-|até)\s*\d+(?:[.,]\d+)?)?\s*(?:mg|mcg|µg|g|UI|U|mEq|mmol|mL|gotas?)(?:\/(?:kg|dia|dose|hora|h|min|tomada|m2|m²))*(?![a-zà-ú])/i.exec(trechoFonte);
+          return 'A fonte declara dose máxima que esta ficha não aplica automaticamente' + (mt ? ': «' + mt[0] + '»' : '') + '. Conferir antes de usar.';
+        }
+        if (a.indexOf('[INFUSÃO]') === 0) return 'Infusão contínua: o número exibido segue a taxa da fonte (por hora ou por minuto), não é dose avulsa. Conferir o texto da fonte.';
+        if (a.indexOf('[UNIDADE GENÉRICA]') === 0) return 'Unidade genérica na ficha: a dose real (gotas, jatos, mL, sachês ou frascos-ampola) está no texto da fonte; sem conversão em volume.';
         return a;
       }).filter((v, i, arr) => arr.indexOf(v) === i);
       if (idadeDias === null && rec.posologia.tipo_dose === 'faixa_por_idade') avisos.push('Esquema por faixa etária (' + fmtIdade(popIdade.idade_min_dias) + ' a ' + fmtIdade(popIdade.idade_max_dias) + '): idade não informada — confirme a faixa antes de usar.');
 
+      if (unidadeGenerica) {
+        card.innerHTML = '<div class="p-4 rounded-xl bg-amber-50 border-2 border-amber-400 text-amber-950 space-y-2"><h3 class="font-bold">Dose conforme a fonte</h3>' + blocoFonte +
+          '<p class="text-xs">Número registrado na ficha: ' + escapeHTML(faixa) + ' «unidade» — a ficha não define se são gotas, jatos, mL, sachês ou frascos-ampola; sem conversão em volume.</p>' +
+          (avisos.length ? '<ul class="text-[11px] list-disc list-inside text-amber-900">' + avisos.map(a => '<li>' + escapeHTML(a) + '</li>').join('') + '</ul>' : '') + '</div>';
+        return {blocked: false, rec: rec, dose: d, unidadeGenerica: true};
+      }
       card.innerHTML =
         '<div class="p-4 rounded-xl bg-teal-50 border-2 border-teal-400 text-teal-950 space-y-2">' +
         '<h3 class="font-bold">Dose calculada</h3>' +
@@ -2211,6 +2235,7 @@
         (d.tomadas > 1 ? ' · ' + d.tomadas + ' tomadas/dia' : '') + '</p>' +
         '<div class="rounded-lg bg-amber-100 border border-amber-400 p-2 text-[11px] text-amber-950"><b>Revisao clinica independente nao comprovada.</b> Resultado aritmetico para conferencia — nao substitui julgamento clinico nem a bula.</div>' +
         (avisos.length ? '<ul class="text-[11px] list-disc list-inside text-amber-900">' + avisos.map(a => '<li>' + escapeHTML(a) + '</li>').join('') + '</ul>' : '') +
+        (avisosDeFicha.length ? blocoFonte : '') +
         (avisoPop ? '<p class="text-[11px] text-rose-800 font-semibold">' + escapeHTML(avisoPop) + '</p>' : '') +
         '</div>';
       document.getElementById('calcAddToRxBtn').disabled = false;
