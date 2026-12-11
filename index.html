@@ -15,6 +15,11 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
+<style id="pp-escuro">
+html{background:#0a0a0a !important;filter:invert(1) hue-rotate(180deg) !important}
+html img,html svg,html video,html canvas,html iframe,html picture,
+html [style*="background-image"]{filter:invert(1) hue-rotate(180deg) !important}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <style id="pp-barra-voltar">
@@ -39,11 +44,9 @@ display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}
 #pp-barra .pp-nome{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
 letter-spacing:.18em;text-transform:uppercase;color:#8a8a86;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis;max-width:34vw}
-@media(max-width:640px){
- #pp-barra{height:54px;padding:0 10px;gap:10px}
+@media(max-width:640px){#pp-barra{height:54px;padding:0 10px;gap:10px}
  #pp-voltar{height:38px;padding:0 14px;font-size:10px;letter-spacing:.1em}
- #pp-barra .pp-nome{display:none}
-}
+ #pp-barra .pp-nome{display:none}}
 @media print{#pp-barra{display:none!important}}
 </style>
 <div id="pp-barra" role="navigation" aria-label="Retornar ao painel">
@@ -58,37 +61,26 @@ overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 (function(){
 "use strict";
 var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/";
-function volta(){
-  try{
-    if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){
-      window.parent.PAINEL_VOLTAR(); return;
-    }
-  }catch(e){}
-  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){
-    history.back(); return;
-  }
+function volta(){{
+  try{{ if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){{
+    window.parent.PAINEL_VOLTAR(); return; }} }}catch(e){{}}
+  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){{
+    history.back(); return; }}
   window.location.href=PAINEL;
-}
-(function(){
-  var b=document.getElementById("pp-barra");
-  function ajusta(){
-    var h=b.offsetHeight||60;
+}}
+(function(){{ var b=document.getElementById("pp-barra");
+  function ajusta(){{ var h=b.offsetHeight||60;
     document.body.style.setProperty("padding-top",h+"px","important");
-    document.body.style.setProperty("box-sizing","border-box","important");
-  }
-  ajusta();
-  window.addEventListener("resize",ajusta);
-  window.addEventListener("load",ajusta);
-})();
+    document.body.style.setProperty("box-sizing","border-box","important"); }}
+  ajusta(); window.addEventListener("resize",ajusta); window.addEventListener("load",ajusta);
+}})();
 document.getElementById("pp-voltar").addEventListener("click",volta);
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&!e.defaultPrevented) volta();
-});
-})();
+document.addEventListener("keydown",function(e){{
+  if(e.key==="Escape"&&!e.defaultPrevented) volta(); }});
+}})();
 </script>
 
-
-  <!-- Top Header -->
+<!-- Top Header -->
   <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
