@@ -32,7 +32,6 @@
   .a{background:#2d1618;border-left:3px solid var(--dg);padding:10px 12px;border-radius:6px;margin:10px 0}
   .al{background:#2d1f00;border-left:3px solid var(--wn);padding:10px 12px;border-radius:6px;margin:10px 0}
   .src{font-size:12px;color:var(--dim);word-break:break-all}
-  .src a{color:var(--ac);text-decoration:none}
   footer{max-width:920px;margin:0 auto;padding:10px 20px 40px;color:var(--dim);font-size:12px}
 </style>
 </head>
@@ -95,13 +94,25 @@
     document.getElementById('cnt').textContent=visivel.length+' de '+DADOS.length+' protocolos';
   }
 
-  fetch('protocolos-lote1.json?v=1').then(function(r){
+  // carrega todos os lotes listados no manifest (cresce a cada rodada da automacao)
+  fetch('manifest.json?v='+Date.now()).then(function(r){
     if(!r.ok)throw new Error('HTTP '+r.status);
     return r.json();
-  }).then(function(d){
-    DADOS=d;
-    document.getElementById('sub').textContent=d.length+' protocolos com fonte por item';
-    document.getElementById('ft').textContent='Gerado em 12/12/2026 · dados: protocolos-lote1.json · revisão clínica pendente';
+  }).then(function(lotes){
+    return Promise.all(lotes.map(function(f){
+      return fetch(f+'?v='+Date.now()).then(function(r){
+        if(!r.ok)throw new Error(f+': HTTP '+r.status);
+        return r.json();
+      });
+    })).then(function(blocos){
+      var vistos={}, tudo=[];
+      blocos.forEach(function(b){ b.forEach(function(p){ if(!vistos[p.id]){vistos[p.id]=1; tudo.push(p);} }); });
+      return {lista:tudo, lotes:lotes.length};
+    });
+  }).then(function(res){
+    DADOS=res.lista;
+    document.getElementById('sub').textContent=DADOS.length+' protocolos com fonte por item · '+res.lotes+' lote(s)';
+    document.getElementById('ft').textContent='Dados: '+res.lotes+' lote(s) · revisão clínica pendente';
     render();
   }).catch(function(e){
     document.getElementById('sub').textContent='erro ao carregar';
