@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocolos clínicos — ReceitaPediago</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--bd:#30363d;--tx:#e6edf3;--dim:#8b949e;--ac:#4493f8;--wn:#d29922;--dg:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;background:#010409ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:14px 20px;z-index:10}
+  h1{margin:0;font-size:17px;font-weight:700}
+  .sub{color:var(--dim);font-size:13px;margin-top:2px}
+  main{max-width:920px;margin:0 auto;padding:20px}
+  .aviso{background:#3d2b00;border:1px solid var(--wn);border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:14px}
+  .aviso b{color:var(--wn)}
+  .busca{width:100%;padding:11px 14px;background:var(--card);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:15px;margin-bottom:16px}
+  .busca:focus{outline:none;border-color:var(--ac)}
+  .cnt{color:var(--dim);font-size:13px;margin-bottom:12px}
+  article{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  article>button{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:15px 17px;cursor:pointer;display:flex;gap:12px;align-items:center}
+  article>button:hover{background:#1c2128}
+  .n{background:var(--ac);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;flex:0 0 auto}
+  .nm{font-weight:600;flex:1}
+  .ch{color:var(--dim);font-size:12px}
+  .body{display:none;padding:0 17px 17px;border-top:1px solid var(--bd)}
+  .body.on{display:block}
+  h4{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);font-weight:700}
+  ul{margin:0;padding-left:20px}
+  li{margin:5px 0}
+  .p{background:#12261c;border-left:3px solid #3fb950;padding:10px 12px;border-radius:6px;margin:10px 0}
+  .a{background:#2d1618;border-left:3px solid var(--dg);padding:10px 12px;border-radius:6px;margin:10px 0}
+  .al{background:#2d1f00;border-left:3px solid var(--wn);padding:10px 12px;border-radius:6px;margin:10px 0}
+  .src{font-size:12px;color:var(--dim);word-break:break-all}
+  .src a{color:var(--ac);text-decoration:none}
+  footer{max-width:920px;margin:0 auto;padding:10px 20px 40px;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Protocolos clínicos</h1>
+  <div class="sub" id="sub">carregando…</div>
+</header>
+<main>
+  <div class="aviso">
+    <b>Uso profissional.</b> Síntese documental para revisão clínica. Cada item cita a fonte usada;
+    onde o número não pôde ser confirmado na fonte, o campo está ausente em vez de estimado.
+    A decisão final é do médico.
+  </div>
+  <input class="busca" id="q" type="search" placeholder="Buscar por diagnóstico, sinal ou medicamento…" autocomplete="off">
+  <div class="cnt" id="cnt"></div>
+  <div id="lista"></div>
+</main>
+<footer id="ft"></footer>
+<script>
+(function(){
+  'use strict';
+  var DADOS=[], visivel=[];
+  var el=document.getElementById('lista');
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+
+  function item(p,i){
+    var a=document.createElement('article');
+    var h='<button aria-expanded="false"><span class="n">'+(i+1)+'</span>'
+      +'<span class="nm">'+esc(p.name)+'</span><span class="ch">abrir</span></button>';
+    h+='<div class="body">';
+    h+='<div class="p"><b>Resumo.</b> '+esc(p.summary||'')+'</div>';
+    if(p.principal){h+='<h4>Conduta principal</h4><div class="p">'+esc(p.principal)+'</div>';}
+    if(p.care&&p.care.length){h+='<h4>Tratamento / cuidado</h4><ul>'+p.care.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';}
+    if(p.avoid&&p.avoid.length){h+='<h4>O que evitar</h4><div class="a"><ul>'+p.avoid.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';}
+    if(p.alarms&&p.alarms.length){h+='<h4>Sinais de alarme</h4><div class="al"><ul>'+p.alarms.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';}
+    if(p.evolution){h+='<h4>Evolução esperada</h4><p>'+esc(p.evolution)+'</p>';}
+    if(p.returnAdvice){h+='<h4>Orientação de retorno</h4><p>'+esc(p.returnAdvice)+'</p>';}
+    if(p.sources&&p.sources.length){h+='<h4>Fontes</h4><div class="src">'+p.sources.map(esc).join(' · ')+'</div>';}
+    h+='</div>';
+    a.innerHTML=h;
+    a.querySelector('button').addEventListener('click',function(){
+      var b=a.querySelector('.body'), on=b.classList.toggle('on');
+      this.setAttribute('aria-expanded',on?'true':'false');
+      this.querySelector('.ch').textContent=on?'fechar':'abrir';
+    });
+    return a;
+  }
+
+  function render(){
+    var q=norm(document.getElementById('q').value.trim());
+    visivel=DADOS.filter(function(p){
+      if(!q)return true;
+      var alvo=[p.name,p.summary,p.principal,(p.keywords||[]).join(' '),(p.care||[]).join(' '),(p.alarms||[]).join(' '),(p.avoid||[]).join(' ')].join(' ');
+      return norm(alvo).indexOf(q)>=0;
+    });
+    el.replaceChildren.apply(el,visivel.map(item));
+    document.getElementById('cnt').textContent=visivel.length+' de '+DADOS.length+' protocolos';
+  }
+
+  fetch('protocolos-lote1.json?v=1').then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(d){
+    DADOS=d;
+    document.getElementById('sub').textContent=d.length+' protocolos com fonte por item';
+    document.getElementById('ft').textContent='Gerado em 12/12/2026 · dados: protocolos-lote1.json · revisão clínica pendente';
+    render();
+  }).catch(function(e){
+    document.getElementById('sub').textContent='erro ao carregar';
+    el.innerHTML='<div class="aviso">Não foi possível carregar os protocolos ('+esc(e.message)+').</div>';
+  });
+
+  document.getElementById('q').addEventListener('input',render);
+})();
+</script>
+</body>
+</html>
