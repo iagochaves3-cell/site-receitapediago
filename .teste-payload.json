@@ -1,0 +1,40 @@
+{
+ "nota": "Protocolos escritos aguardando integracao no recipe-data do site.",
+ "versao": "lote-1",
+ "data": "2026-12-12",
+ "schema": "gt do receitapediago: id, name, keywords, summary, principal, sources, care, avoid, evolution, returnAdvice, alarms",
+ "protocolos": [
+  {
+   "id": "sepse-pediatrica",
+   "name": "Sepse"
+  },
+  {
+   "id": "choque-septico-pediatrico",
+   "name": "Choque septico"
+  },
+  {
+   "id": "anafilaxia",
+   "name": "Anafilaxia"
+  },
+  {
+   "id": "parada-cardiorrespiratoria",
+   "name": "Parada cardiorrespiratoria"
+  },
+  {
+   "id": "estado-mal-epileptico",
+   "name": "Estado de Mal Epileptico Pediatrico"
+  },
+  {
+   "id": "bronquiolite-viral-aguda",
+   "name": "Bronquiolite Viral Aguda (BVA)"
+  },
+  {
+   "id": "asma-exacerbacao",
+   "name": "Asma"
+  },
+  {
+   "id": "desidratacao",
+   "name": "Desidratacao"
+  }
+ ]
+}
