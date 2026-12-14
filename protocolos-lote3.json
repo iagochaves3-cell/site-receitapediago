@@ -1,0 +1,105 @@
+[
+ {
+  "id": "insuficiencia-respiratoria-aguda",
+  "name": "Insuficiência respiratória aguda (IRpA)",
+  "keywords": [
+   "insuficiência respiratória",
+   "IRpA",
+   "desconforto respiratório",
+   "hipoxemia",
+   "intubação",
+   "cateter nasal",
+   "máscara de Venturi",
+   "CPAP",
+   "alto fluxo",
+   "CNAF",
+   "DOPE"
+  ],
+  "summary": "Incapacidade de manter oxigenação ou ventilação. Escalona por gravidade: oxigênio de baixo fluxo, alto fluxo ou pressão positiva, e intubação quando há falha ou fadiga.",
+  "principal": "Oferta de O2 titulada para SpO2 ≥ 92%, subindo de dispositivo conforme a necessidade. Intubação orotraqueal quando houver falha do suporte não invasivo, fadiga muscular ou perda de proteção de via aérea.",
+  "sources": [
+   "incor-irpa",
+   "ebserh-huwc-irpa",
+   "ebserh-ufgd-sri"
+  ],
+  "care": [
+   "Avalie em sequência: via aérea, frequência e esforço respiratório, oximetria e ausculta. No desconforto há taquipneia e esforço; na insuficiência pode haver bradipneia, queda do esforço e ausculta débil — sinal de parada iminente.",
+   "Alvo de SpO2 ≥ 92% (PaO2 ≥ 60 mmHg). Em retenção crônica de CO2, tolerar SpO2 ≥ 90%.",
+   "Cateter nasal: 1 a 4 L/min; FiO2 estimada por 20 + (4 × fluxo em L/min). Crianças pequenas raramente toleram mais de 2 L/min.",
+   "Máscara de Venturi, conforme o conector: azul 4 L (24%), amarelo 4 L (28%), branco 6 L (31%), verde 8 L (35%), vermelho 8 L (40%), laranja 12 L (50%).",
+   "Máscara não reinalante: 10 a 15 L/min, reservatório obrigatoriamente insuflado, FiO2 até 100%.",
+   "Cânula nasal de alto fluxo: hipoxemia moderada a acentuada não corrigida por Venturi ou máscara com reservatório. Não está indicada na IRpA isoladamente hipercápnica.",
+   "CPAP ou VNI: hipoxemia que não corrige com baixo fluxo, e IRpA hipercápnica ou mista.",
+   "Intubação orotraqueal quando: controle inadequado da ventilação pelo SNC, perda dos reflexos de proteção da via aérea, obstrução grave funcional ou anatômica, trabalho respiratório excessivo com fadiga, ou necessidade de pressão inspiratória alta para manter as trocas.",
+   "Cânula endotraqueal: até 1 ano, separar 3,0 / 3,5 / 4,0 / 4,5 (com e sem cuff). Após 1 ano, sem cuff = (idade em anos ÷ 4) + 4; com cuff = (idade em anos ÷ 4) + 3,5. Profundidade de inserção = 3 × o número da cânula.",
+   "Sequência rápida de intubação, doses por kg IV: cetamina 1 a 4 mg/kg (IM 3 a 6 mg/kg); etomidato 0,2 a 0,4 mg/kg; midazolam 0,1 a 0,3 mg/kg; fentanil 2 a 4 mcg/kg; rocurônio 0,6 a 1,2 mg/kg; succinilcolina 1 a 1,5 mg/kg na criança e 2 mg/kg no lactente; atropina 0,02 mg/kg (mínimo 0,1 mg, máximo 1 mg).",
+   "Confirme a intubação com pelo menos dois métodos: expansibilidade torácica, ausculta de campos pulmonares e epigástrio, capnografia ou detector esofágico.",
+   "Deterioração súbita no paciente ventilado: siga o DOPE — Deslocamento do tubo, Obstrução (aspirar), Pneumotórax, Equipamento."
+  ],
+  "avoid": [
+   "Não espere gasometria para indicar ventilação quando a clínica já mostra falência — a decisão é clínica.",
+   "Não use cânula orofaríngea (Guedel) em paciente com reflexo de tosse preservado.",
+   "Não indique cânula nasal de alto fluxo como suporte principal de IRpA hipercápnica isolada.",
+   "Não deixe de pré-oxigenar com máscara com reservatório a 10 a 15 L/min antes da laringoscopia.",
+   "Não interprete melhora da saturação como resolução: a fadiga pode instalar-se com SpO2 aceitável."
+  ],
+  "evolution": "A resposta é medida por SpO2 ≥ 92%, queda da frequência respiratória, redução do uso de musculatura acessória e melhora da gasometria. Piora do esforço apesar do suporte indica escalonamento imediato.",
+  "returnAdvice": "A identificação de IRpA já é critério de internação. UTI quando houver FiO2 ≥ 50%, necessidade de ventilação invasiva ou não invasiva, ou deterioração progressiva do sensório; enfermaria nos demais casos. Alta quando SpO2 ≥ 92% sem O2 suplementar por mais de 48 h, acidose corrigida e sem trabalho respiratório aumentado.",
+  "alarms": [
+   "Bradipneia, queda do esforço respiratório ou ausculta débil — parada respiratória iminente.",
+   "SpO2 abaixo de 92% que não corrige com máscara com reservatório.",
+   "Rebaixamento do nível de consciência ou incapacidade de proteger a via aérea.",
+   "Gemência, batimento de asa nasal e retração subcostal progressivos.",
+   "Silêncio auscultatório unilateral no paciente ventilado (pneumotórax)."
+  ]
+ },
+ {
+  "id": "pneumonia-adquirida-comunidade",
+  "name": "Pneumonia adquirida na comunidade",
+  "keywords": [
+   "pneumonia",
+   "PAC",
+   "amoxicilina",
+   "ampicilina",
+   "pneumococo",
+   "derrame pleural",
+   "empiema",
+   "azitromicina",
+   "mycoplasma"
+  ],
+  "summary": "Infecção do parênquima pulmonar adquirida fora do hospital. Amoxicilina é a primeira escolha; internar por hipoxemia, desconforto importante ou incapacidade de tratar por via oral.",
+  "principal": "Amoxicilina 50 mg/kg/dia por via oral, de 8 em 8 ou de 12 em 12 horas, máximo 4 g/dia, por 7 dias. Internado com necessidade de via intravenosa: ampicilina 50 mg/kg/dose de 6 em 6 horas (200 mg/kg/dia).",
+  "sources": [
+   "sbp-pac",
+   "pbh-pac"
+  ],
+  "care": [
+   "Amoxicilina é a primeira escolha no ambulatorial para crianças de 2 meses a 5 anos, e também acima de 5 anos na suspeita de etiologia bacteriana.",
+   "Dose: 50 mg/kg/dia, de 8 em 8 ou de 12 em 12 horas, máximo 4 g/dia. As diretrizes nacionais indicam 7 dias; esquemas mais curtos podem ser considerados em casos sem gravidade.",
+   "Alta dose (80 a 90 mg/kg/dia) não é rotina e só funciona em 3 tomadas diárias — em 2 tomadas não atinge o alvo. Reservar para falha terapêutica ou orientação por antibiograma.",
+   "Suspeita de pneumonia atípica (Mycoplasma, Chlamydia): azitromicina 10 mg/kg/dia em dose única, por 5 dias, ou claritromicina 7,5 mg/kg/dose de 12 em 12 horas por 10 dias.",
+   "Alergia não mediada por IgE à penicilina: cefuroxima ou ceftriaxona. Alergia tipo I (IgE): clindamicina ou macrolídeo.",
+   "Internado com necessidade de antibiótico intravenoso: ampicilina 50 mg/kg/dose de 6 em 6 horas, ou penicilina cristalina 150.000 UI/kg/dia de 6 em 6 horas.",
+   "Menores de 2 meses: associar gentamicina 7,5 mg/kg/dia de 12 em 12 horas à penicilina cristalina ou ampicilina; se optar por cefalosporina, usar cefotaxima — a ceftriaxona desloca a bilirrubina da albumina e aumenta o risco de kernicterus nessa idade.",
+   "Ofereça O2 suplementar se hipoxemia (saturação abaixo de 90 a 92%) ou esforço respiratório moderado.",
+   "Garanta reavaliação em 48 a 72 horas para todo paciente ambulatorial, checando adesão, curva térmica e sinais de deterioração.",
+   "Sem melhora em 48 a 72 horas, revise: derrame ou empiema, pneumonia necrosante ou abscesso, agente não esperado (vírus, atípico, tuberculose), adesão ao tratamento, doença de base e diagnóstico diferencial (corpo estranho, malformação)."
+  ],
+  "avoid": [
+   "Não use macrolídeo como primeira escolha rotineira em maiores de 5 anos — não é mais eficaz que amoxicilina e fica reservado à suspeita de atípico.",
+   "Não use corticoide sistêmico de rotina na pneumonia internada.",
+   "Não trate como pneumonia bacteriana sem considerar etiologia viral, frequente em menores de 5 anos, sobretudo sem confirmação radiológica.",
+   "Não prescreva ceftriaxona em menor de 2 meses quando houver alternativa — risco de kernicterus.",
+   "Não mantenha o mesmo antibiótico em falha terapêutica sem reavaliar complicação e agente."
+  ],
+  "evolution": "Melhora esperada em 48 a 72 horas de antibiótico. Mantendo melhora, completar 7 dias. Se piora ou quadro inalterado nesse prazo, avaliar internação e complicações.",
+  "returnAdvice": "Ambulatorial: reavaliação obrigatória em 48 a 72 horas, com retorno imediato se piora. Internar quando houver hipoxemia (saturação abaixo de 92% em ar ambiente), desidratação ou incapacidade de manter dieta e hidratação por via oral, desconforto respiratório moderado a grave (FR acima de 70 rpm em menores de 12 meses e acima de 50 rpm nas maiores), gemência, batimento de asa nasal, retrações ou apneia, aparência tóxica, doença cardiopulmonar ou neurológica de base, complicações como derrame ou empiema, ou seguimento ambulatorial impossível.",
+  "alarms": [
+   "Saturação abaixo de 92% em ar ambiente.",
+   "Gemência, batimento de asa nasal, retração ou apneia.",
+   "Frequência respiratória acima de 70 rpm em menor de 12 meses ou acima de 50 rpm em criança maior.",
+   "Aparência tóxica ou recusa de líquidos e da medicação oral.",
+   "Piora ou ausência de melhora após 48 a 72 horas de antibiótico."
+  ]
+ }
+]
