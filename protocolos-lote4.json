@@ -1,0 +1,114 @@
+[
+ {
+  "id": "crupe-laringotraqueite",
+  "name": "Crupe (laringotraqueíte aguda)",
+  "keywords": [
+   "crupe",
+   "laringite",
+   "laringotraqueíte",
+   "tosse ladrante",
+   "estridor",
+   "Westley",
+   "dexametasona",
+   "adrenalina nebulizada",
+   "budesonida",
+   "parainfluenza"
+  ],
+  "summary": "Edema subglótico viral, quase sempre parainfluenza, com tosse ladrante, rouquidão e estridor. Diagnóstico clínico, gravidade pela escala de Westley. Corticoide em todos; adrenalina nebulizada nos moderados e graves.",
+  "principal": "Dexametasona dose única: 0,15 a 0,6 mg/kg, máximo 16 mg, por via oral de preferência (0,15 mg/kg basta no leve; 0,6 mg/kg no moderado e no grave). Crupe moderado e grave: adrenalina 1:1000, 0,5 mL/kg sem diluição, máximo 5 mL, nebulizada, e observação de 2 a 4 horas.",
+  "sources": [
+   "seup-laringite",
+   "guia-abe-crup",
+   "sbp-pronap-vas",
+   "curitiba-resp"
+  ],
+  "care": [
+   "O diagnóstico é clínico: tosse ladrante, rouquidão e estridor inspiratório, com pródromo catarral de 1 a 5 dias. Não pedir radiografia nem exame de sangue de rotina — só quando houver suspeita de complicação ou de diagnóstico alternativo.",
+   "Classifique pela escala de Westley: leve ≤ 2, moderado 3 a 7, grave 8 a 11, iminência de falência respiratória ≥ 12. A escala pontua estridor, retrações, entrada de ar, cianose e nível de consciência.",
+   "Mantenha a criança calma, no colo do acompanhante, na posição que ela escolher. Choro e manipulação pioram a obstrução.",
+   "Dexametasona em todos os graus, dose única, preferindo a via oral: 0,15 a 0,6 mg/kg, máximo 16 mg. A via intramuscular tem eficácia equivalente e é opção quando há vômito; a via intravenosa fica para o grave com acesso pronto.",
+   "Alternativa à dexametasona: prednisolona 1 mg/kg por via oral, máximo 60 mg, dose única (ou 1 a 2 mg/kg/dia por 2 a 3 dias).",
+   "Sem via oral e sem acesso venoso: budesonida nebulizada 2 mg, dose única. Não associar budesonida à dexametasona — não há benefício adicional.",
+   "Adrenalina no crupe moderado e grave: adrenalina 1:1000 (no Brasil só existe a levo), 0,5 mL/kg sem diluição, máximo 5 mL, em nebulização de 5 a 15 minutos, com oxigênio. Início de ação em cerca de 10 minutos e duração de até 2 horas.",
+   "Depois da adrenalina, observe de 2 a 4 horas: o efeito é transitório e os sintomas podem voltar quando ele termina. Pode repetir a cada 20 minutos; três doses ou mais em 2 a 3 horas pedem monitorização cardíaca contínua.",
+   "Oxigênio se houver hipoxemia, com alvo de saturação ≥ 93%. Oferta não ameaçadora (blow-by) é preferível a máscara apertada em criança agitada.",
+   "Ar frio noturno por 30 minutos pode ajudar como medida de conforto, junto do corticoide. Umidificação ambiente e heliox não têm evidência consistente.",
+   "Crupe grave que não responde: preparar via aérea em ambiente controlado, com anestesista e material de via aérea difícil, usando cânula 0,5 a 1 mm menor que a calculada para a idade.",
+   "Alta só quando não há estridor em repouso, a saturação está normal, não há esforço respiratório, a criança aceita líquidos e a família tem como voltar. Oriente retorno imediato se o estridor voltar em repouso."
+  ],
+  "avoid": [
+   "Não examinar a orofaringe com abaixador em criança com estridor e sinais de gravidade: se houver epiglotite, o estímulo pode precipitar obstrução completa. Confirme na sala onde a via aérea pode ser garantida.",
+   "Não usar antibiótico no crupe viral — não há indicação.",
+   "Não usar descongestionante, anti-histamínico nem sedativo: não tratam o edema e o sedativo mascara a piora.",
+   "Não dar alta imediatamente após a adrenalina: o efeito passa em até 2 horas e o quadro pode recorrer.",
+   "Não pedir radiografia de rotina nem para \"confirmar\" crupe: o achado é inespecífico e o exame atrasa o tratamento.",
+   "Não tratar corticoide inalatório como primeira linha quando a via oral está disponível."
+  ],
+  "evolution": "Com corticoide, a melhora começa em 2 horas e a redução de retorno ao pronto-socorro é de cerca de 48%. A adrenalina alivia em 10 minutos e dura até 2 horas; se os sintomas voltam nesse intervalo, o caso é de internação e não de alta. Piora do estridor apesar de duas ou três nebulizações indica reavaliar a via aérea.",
+  "returnAdvice": "Internar quando houver: crupe grave com má entrada de ar, sintomas moderados a graves que persistem após o tratamento inicial, necessidade de oxigênio, desidratação, idade menor de 6 meses, retorno em menos de 24 horas, aparência tóxica ou suspeita de infecção bacteriana secundária. Os demais casos vão para casa com corticoide feito e orientação de retorno: estridor em repouso, dificuldade para respirar, palidez ou cianose, sialorreia, sonolência, piora progressiva ou sintomas que duram mais de sete dias.",
+  "alarms": [
+   "Estridor em repouso que não melhora ou piora após a adrenalina.",
+   "Cianose, palidez intensa ou saturação ≤ 94%.",
+   "Sonolência, agitação intensa desproporcional ou queda do nível de consciência.",
+   "Sialorreia, disfagia e posição de tripé — pensar em epiglotite, não em crupe.",
+   "Retrações intensas, gemência ou entrada de ar muito diminuída.",
+   "Recusa de líquidos ou sinais de desidratação."
+  ]
+ },
+ {
+  "id": "epiglotite",
+  "name": "Epiglotite (supraglotite)",
+  "keywords": [
+   "epiglotite",
+   "supraglotite",
+   "sialorreia",
+   "tripé",
+   "estridor",
+   "via aérea",
+   "ceftriaxona",
+   "vancomicina",
+   "Haemophilus",
+   "Hib"
+  ],
+  "summary": "Infecção da supraglote que fecha a via aérea em horas. Emergência: a prioridade é garantir a via aérea, sem examinar a garganta nem puncionar antes. Antibiótico venoso depois da via aérea garantida.",
+  "principal": "Não manipular a criança: manter sentada e calma, oxigênio blow-by e acionar anestesiologista, otorrinolaringologista e UTI. Via aérea garantida em centro cirúrgico — em menores de 6 anos, intubação orotraqueal. Depois: ceftriaxona venosa 50 a 100 mg/kg/dia, máximo 2 g/dia, associada à vancomicina, por 7 a 10 dias.",
+  "sources": [
+   "sbp-pronap-vas",
+   "hcufmg-sindromes",
+   "seup-laringite"
+  ],
+  "care": [
+   "Suspeite em qualquer criança com febre, estridor e aparência tóxica sem tosse ladrante — sobretudo se não vacinada para Hib — ou com dor de garganta intensa desproporcional ao exame, disfagia com sialorreia ou dor no pescoço anterior ao nível do hioide. Os 4Ds ajudam: drooling (sialorreia), disfagia, disfonia e dispneia.",
+   "O que a diferencia do crupe: início súbito e progressão em menos de 12 a 24 horas, febre alta, sialorreia, voz abafada, posição de tripé, pouca ou nenhuma tosse.",
+   "Mantenha a criança no colo do acompanhante, na posição que ela escolheu, sem forçar decúbito. Ofereça oxigênio umidificado de forma não ameaçadora (máscara dentro de um copo a 10 L/min).",
+   "Acione imediatamente a equipe que sabe garantir a via aérea — anestesista, otorrinolaringologista, intensivista — ao menor sinal de suspeita. A deterioração é rápida e sem aviso.",
+   "Nada de punção venosa, flebotomia ou exame da orofaringe antes de garantir a via aérea em criança com obstrução iminente. Atrasar a via aérea para colher exame é o erro que mata.",
+   "Confirmação: laringoscopia flexível acordada (epiglote vermelha e edemaciada), feita por especialista e em ambiente onde a via aérea se protege na hora. Obstrução ≥ 50% do lúmen laríngeo indica intubação.",
+   "Radiografia lateral de tecidos moles (sinal do polegar) só em criança estável, com equipe e material de via aérea presentes durante o exame. A tomografia fica para dúvida diagnóstica ou suspeita de abscesso epiglótico.",
+   "Decisão de via aérea: em menores de 6 anos, intubar mesmo sem desconforto grave — a mortalidade é de 6% sem via aérea artificial contra menos de 1% com intubação. Acima de 6 anos, com obstrução < 50%, aspecto não tóxico, evolução > 24 horas e imunidade normal, é aceitável observar em UTI, desde que haja especialista em via aérea disponível 24 horas.",
+   "Intubação: videolaringoscópio é preferível, tubo 1 a 2 tamanhos menor que o calculado, levantando a epiglote com a ponta da lâmina e não apoiando na valécula, com bougie à mão. Um segundo operador deve estar pronto para cricotireoidotomia se a intubação falhar.",
+   "Antibiótico venoso empírico depois da via aérea garantida, colhendo hemocultura e cultura de epiglote: ceftriaxona 50 a 100 mg/kg/dia, máximo 2 g/dia, em uma ou duas tomadas, associada à vancomicina (a dose da vancomicina segue o protocolo do serviço). Alternativa aceitável em local de baixa prevalência de MRSA: cefepima em monoterapia. Alergia grave a betalactâmico: vancomicina com levofloxacino ou meropeném.",
+   "Duração de 7 a 10 dias; parte do curso pode ser completada por via oral quando houver melhora clínica. Influenza confirmado: acrescentar oseltamivir.",
+   "Extubação quando houver redução do edema e vazamento de ar ao redor do tubo, com a equipe avaliando o momento. Manter aspiração frequente do tubo — secreção é a causa principal de obstrução."
+  ],
+  "avoid": [
+   "Não usar abaixador de língua nem instrumento para ver a epiglote fora de ambiente controlado: o estímulo orofaríngeo pode causar laringoespasmo e parada cardiorrespiratória. É contraindicação absoluta no tripé ou no \"cheirador\".",
+   "Não deitar a criança à força, nem separá-la do acompanhante.",
+   "Não usar corticoide: não reduziu tempo de internação, tempo de intubação nem tempo de UTI, e há risco teórico de piora infecciosa.",
+   "Não usar adrenalina racêmica nebulizada: sem benefício comprovado, e a nebulização agita a criança e pode piorar a obstrução.",
+   "Não atrasar a via aérea para obter acesso venoso, exame de imagem ou resultado de exame.",
+   "Não dar antibiótico antes de organizar a via aérea em criança com obstrução iminente: a manipulação para puncionar é o risco, não o antibiótico.",
+   "Não liberar para casa nem para enfermaria: todo caso vai para ambiente com capacidade de via aérea e UTI."
+  ],
+  "evolution": "Depois de garantida a via aérea e iniciado o antibiótico, a doença costuma remitir rápido. A extubação depende da redução do edema e do vazamento de ar ao redor do tubo, decidida pela equipe. Piora da saturação ou aumento do esforço no paciente intubado pede checar tubo, secreção e posicionamento antes de qualquer outra hipótese.",
+  "returnAdvice": "Toda suspeita de epiglotite é internação em unidade com capacidade de via aérea avançada e UTI, mesmo que a criança pareça estável na chegada. Não há alta da emergência: a observação é em UTI, com especialista em via aérea disponível 24 horas.",
+  "alarms": [
+   "Sialorreia progressiva, disfagia e posição de tripé ou \"cheirador\".",
+   "Estridor que piora rapidamente ou aparecimento de estridor bifásico.",
+   "Sonolência, agitação intensa ou queda do nível de consciência.",
+   "Cianose, palidez intensa ou saturação em queda.",
+   "Apneia ou esforço respiratório que diminui subitamente — obstrução iminente.",
+   "Febre alta com aparência tóxica e progressão em menos de 24 horas."
+  ]
+ }
+]
