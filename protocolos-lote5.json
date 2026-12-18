@@ -1,0 +1,105 @@
+[
+ {
+  "id": "aspiracao-corpo-estranho",
+  "name": "Aspiração de corpo estranho",
+  "keywords": [
+   "corpo estranho",
+   "aspiração",
+   "engasgo",
+   "OVACE",
+   "broncoscopia",
+   "corpo estranho radiolúcido",
+   "sibilância localizada",
+   "atragantamento"
+  ],
+  "summary": "Obstrução da via aérea por objeto, mais comum abaixo dos 3 anos. A conduta depende de a tosse ser efetiva ou não — não do exame de imagem. Radiografia normal não exclui aspiração.",
+  "principal": "Tosse efetiva: só estimular a tosse, sem manobra e sem exploração invasiva. Tosse inefetiva no lactente: 5 golpes interescapulares alternados com 5 compressões torácicas; na criança: 5 golpes interescapulares alternados com 5 compressões abdominais. Inconsciente: abrir via aérea, 5 ventilações de resgate e RCP 15:2. Corpo estranho em via aérea inferior com paciente estável: broncoscopia em centro cirúrgico, sob anestesia geral, para extração.",
+  "sources": [
+   "seup-ce",
+   "seup-sv"
+  ],
+  "care": [
+   "Classifique primeiro pela eficácia da tosse, não pela radiografia. Criança que tosse forte, chora e fala tem tosse efetiva: favoreça a tosse, ofereça oxigênio e posição confortável, e observe de perto se a tosse passa a ser inefetiva.",
+   "Tosse inefetiva (tos silenciosa, cianose, queda do nível de consciência) no lactente: alterne 5 golpes interescapulares com 5 compressões torácicas, em séries de 5.",
+   "Tosse inefetiva na criança acima de 1 ano: alterne 5 golpes interescapulares com 5 compressões abdominais, em séries de 5.",
+   "Criança inconsciente: abrir a via aérea, 5 ventilações de resgate e seguir com compressões torácicas e ventilações na relação 15:2.",
+   "Se o objeto for expulso com sucesso, reavalie o estado clínico: parte do objeto pode ter ficado na via aérea. Na dúvida, peça avaliação médica mesmo que a criança pareça bem.",
+   "Suspeita de corpo estranho em via aérea inferior com paciente estável: oxigênio, posição confortável, monitorização, acesso venoso se possível, manter em jejum e levar para broncoscopia.",
+   "Radiografia de tórax em todo paciente com suspeita de aspiração, mesmo assintomático e com exame físico normal. Suspeita de corpo estranho laringotraqueal: radiografia de pescoço em PA e perfil.",
+   "Radiografia pode ser normal em até dois terços dos casos, sobretudo nas primeiras horas. Radiografia normal não exclui aspiração.",
+   "Tomografia de tórax quando a radiografia não é conclusiva mas a suspeita é moderada a alta, ou quando há grande discrepância entre a clínica e a imagem — pode encurtar o tempo de broncoscopia.",
+   "Broncoscopia é o método mais sensível e específico e também o tratamento: feita em centro cirúrgico, sob anestesia geral. Broncoscópio flexível para diagnóstico quando o corpo estranho não é localizado; a maioria dos serviços usa o rígido para extrair.",
+   "Inflamação importante da via aérea ou corpo estranho de longa data: metilprednisona 1 a 2 mg/kg/dia, VO ou IV, por 3 a 7 dias. Antibiótico apenas se houver suspeita de sobreinfecção.",
+   "Sinais por localização: laringotraqueal tem estridor, afonia, sialorreia e tiragem; traqueal/carina tem o \"ruído de bandeira\"; brônquico tem sibilos localizados ou murmúrio abolido, com tosse irritativa em acessos. Até 20% estão assintomáticos."
+  ],
+  "avoid": [
+   "Não fazer manobra de desobstrução em criança com tosse efetiva: o risco é deslocar o objeto e transformar obstrução parcial em total.",
+   "Não fazer exploração de orofaringe nem manobras invasivas fora do paciente inconsciente com obstrução total — a manipulação pode piorar a obstrução.",
+   "Não excluir aspiração por radiografia normal.",
+   "Não esperar melhora clínica para indicar broncoscopia na suspeita moderada a alta: a morbimortalidade aumenta com o atraso.",
+   "Não dar antibiótico nem corticoide de rotina: corticoide só na inflamação importante da via aérea, antibiótico só na suspeita de sobreinfecção.",
+   "Não oferecer alimento ou líquido enquanto a avaliação não estiver concluída — o paciente fica em jejum para a broncoscopia."
+  ],
+  "evolution": "Depois da extração, a evolução depende do tempo de impactação e do dano à mucosa. Corpo estranho de longa data pode evoluir com pneumonia, abscesso pulmonar e bronquiectasia. Sibilos ou hipoventilação que persistem após a retirada pedem reavaliação de via aérea residual e de lesão pulmonar.",
+  "returnAdvice": "Baixa suspeita, assintomático, exame físico e radiografia normais: observação em domicílio com reavaliação em 2 a 3 dias. Orientar a voltar imediatamente se aparecer tosse, dificuldade para respirar ou febre. Suspeita moderada a alta não recebe alta: interna para broncoscopia.",
+  "alarms": [
+   "Tosse que deixa de ser efetiva, tosse silenciosa ou incapacidade de falar e chorar.",
+   "Cianose, apneia ou queda do nível de consciência.",
+   "Estridor, tiragem ou sialorreia — corpo estranho laringotraqueal.",
+   "Sibilos localizados ou murmúrio vesicular abolido de um lado.",
+   "Febre e sinais de consolidação em criança com episódio de engasgo há dias.",
+   "Pneumotórax ou enfisema subcutâneo."
+  ]
+ },
+ {
+  "id": "coqueluche",
+  "name": "Coqueluche",
+  "keywords": [
+   "coqueluche",
+   "Bordetella pertussis",
+   "tosse comprida",
+   "azitromicina",
+   "macrolídeo",
+   "quimioprofilaxia",
+   "vacina dTpa",
+   "guincho"
+  ],
+  "summary": "Infecção respiratória por Bordetella pertussis, com crises de tosse paroxística. Azitromicina é a primeira escolha, para o caso e para os contatos prioritários. Penicilina e cefalosporina não funcionam.",
+  "principal": "Azitromicina 10 mg/kg/dia em dose única diária por 5 dias abaixo de 6 meses; de 6 meses a menores de 12 anos, 10 mg/kg no primeiro dia e 5 mg/kg/dia do segundo ao quinto; a partir de 12 anos ou 45 kg, 500 mg no primeiro dia e 250 mg/dia do segundo ao quinto. A quimioprofilaxia dos contatos prioritários usa o mesmo esquema do tratamento.",
+  "sources": [
+   "ms-coqueluche165"
+  ],
+  "care": [
+   "Trate o caso suspeito antes do resultado do laboratório. Na fase catarral o antibiótico pode amenizar os sinais e sintomas.",
+   "Azitromicina, primeira escolha, por idade: menor de 1 mês, 10 mg/kg/dia em dose única diária por 5 dias; de 1 a 5 meses, 10 mg/kg/dia em dose única diária por 5 dias; de 6 meses a menores de 12 anos, 10 mg/kg em dose única no primeiro dia seguido de 5 mg/kg/dia do segundo ao quinto dia.",
+   "A partir de 12 anos, ou peso corporal de 45 kg ou mais: 500 mg em dose única no primeiro dia e 250 mg em dose única ao dia do segundo ao quinto dia. Havendo indisponibilidade da azitromicina de 250 mg, usar 500 mg uma vez ao dia por 5 dias.",
+   "Segunda escolha, claritromicina: não recomendada abaixo de 1 mês; de 1 a 5 meses, 15 mg/kg/dia em 2 tomadas por 7 dias; de 6 meses a menores de 12 anos, 15 mg/kg/dia em 2 tomadas por 7 dias, máximo 1 g/dia; a partir de 12 anos, 1 g/dia em 2 tomadas por 7 dias.",
+   "Terceira escolha, eritromicina: 40 mg/kg/dia em 4 tomadas fracionadas por 14 dias abaixo de 12 anos (máximo 2 g/dia); a partir de 12 anos, 2 g/dia em 4 tomadas por 14 dias.",
+   "Alternativa para quem não tolera macrolídeo, só a partir de 2 meses: sulfametoxazol-trimetoprim, SMZ 40 mg/kg/dia e TMP 8 mg/kg/dia em 2 tomadas por 14 dias. Contraindicado abaixo de 2 meses.",
+   "Azitromicina com cautela em intervalo QT prolongado e em condições pró-arrítmicas.",
+   "Quimioprofilaxia pós-exposição para contatos prioritários, com o mesmo esquema do tratamento e o mais rápido possível, até 21 dias após a exposição a um caso com tosse. Grupos elegíveis: menores de 1 ano independentemente da vacinação; pessoas com condição clínica agravável pela coqueluche, como imunocomprometidos e asma moderada ou grave; contatos domiciliares de um vulnerável, independentemente da vacinação; gestantes a partir da 32ª semana não vacinadas na gestação atual; profissionais de saúde que atendem vulneráveis; quem convive ou trabalha em creche e escola maternal que atende menores de 1 ano.",
+   "Contato próximo é convivência prolongada a até cerca de 1 metro por mais de 1 hora em ambiente fechado, ou contato direto com secreções, nos 21 dias a partir do início da tosse do caso índice. Todos os contatos próximos são monitorados por 21 dias da última exposição, mesmo os que não recebem quimioprofilaxia.",
+   "Isolamento: paciente internado em quarto individual com porta fechada e precauções respiratórias por 5 dias após o início do antibiótico. Fora do hospital, afastamento de creche, escola e trabalho por pelo menos 5 dias do antibiótico, ou por até 21 dias do início da tosse se não tratado. Máscara cirúrgica em ambiente fechado no mesmo período.",
+   "Notificação compulsória e busca ativa de contatos pela vigilância epidemiológica."
+  ],
+  "avoid": [
+   "Não usar penicilina nem cefalosporina: não são eficazes contra Bordetella pertussis.",
+   "Não usar sulfametoxazol-trimetoprim abaixo de 2 meses.",
+   "Não usar claritromicina abaixo de 1 mês.",
+   "Não esperar o resultado do exame para iniciar o tratamento do caso suspeito.",
+   "Não liberar a criança para a escola antes de completar 5 dias de antibiótico.",
+   "Não tratar só o caso e esquecer os contatos prioritários: a quimioprofilaxia é medida de controle da transmissão.",
+   "Não usar azitromicina sem avaliar risco de prolongamento de QT."
+  ],
+  "evolution": "A tosse paroxística pode durar semanas mesmo com o antibiótico, que reduz a transmissão e pouco muda o curso da fase de tosse já instalada. Abaixo de 1 ano o risco de complicação e óbito é maior. Piora respiratória, apneia ou cianose durante as crises indicam internação.",
+  "returnAdvice": "Lactente com crises de tosse, cianose ou pausas respiratórias precisa de avaliação hospitalar. Criança maior, em bom estado geral e sem fatores de risco, pode ser tratada em casa, com retorno imediato se houver pausa na respiração, cianose ou cansaço para mamar. Manter afastamento de creche e escola por 5 dias de antibiótico.",
+  "alarms": [
+   "Apneia, pausa respiratória ou cianose durante a crise de tosse.",
+   "Criança menor de 6 meses com qualquer crise paroxística.",
+   "Vômitos pós-tosse que impedem a alimentação e levam à desidratação.",
+   "Esforço respiratório, tiragem ou saturação em queda.",
+   "Letargia, convulsão ou alteração do nível de consciência.",
+   "Febre e sinais de pneumonia secundária."
+  ]
+ }
+]
