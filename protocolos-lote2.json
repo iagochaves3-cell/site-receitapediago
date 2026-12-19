@@ -1,1 +1,88 @@
-[{"id":"meningite-bacteriana","name":"Meningite bacteriana","keywords":["meningite","meningite bacteriana","ceftriaxona","dexametasona","punção lombar","líquor"],"summary":"Infecção bacteriana das meninges. Antibiótico empírico na primeira hora, antes da transferência, sem esperar punção lombar.","principal":"Ceftriaxona 100 mg/kg/dia IV (2 g/dia de 12/12 h acima de 40 kg) iniciada em até 1 hora da suspeita. Dexametasona 0,15 mg/kg IV de 6/6 h associada à primeira dose quando houver sinais meníngeos e edema cerebral.","sources":["sespa-meningite26","who-meningite25","cps-meningite"],"care":["Inicie o antibiótico em até 1 hora da suspeita, antes de transferir o paciente quando houver necessidade de regulação.","Colha hemocultura e, se não houver contraindicação, punção lombar antes do antibiótico — mas nenhum atraso no exame pode atrasar a dose.","Ceftriaxona 100 mg/kg/dia IV; acima de 40 kg, 2 g IV de 12 em 12 horas.","Associe vancomicina quando houver cocos gram-positivos no Gram, otite ou sinusite de base, ou suspeita de pneumococo resistente.","Dexametasona 0,15 mg/kg IV de 6 em 6 horas quando houver sinais meníngeos e edema cerebral, junto com a primeira dose do antibiótico.","Avalie sinais de hipertensão intracraniana antes da punção e trate antes de puncionar.","Sinais de gravidade: extremidades frias, taquicardia, hipotensão, alteração do nível de consciência, dispneia."],"avoid":["Não atrase o antibiótico esperando a punção lombar.","Não puncione sem avaliar risco de herniação.","Não use dexametasona como substituto do antibiótico nem a mantenha além do esquema previsto.","Não interprete melhora inicial como cura: a duração depende do agente."],"evolution":"Duração pelo agente: meningococo 5 dias; pneumococo 10 a 14 dias; Haemophilus influenzae 7 dias; estreptococo do grupo B 14 dias; bacilo gram-negativo 21 dias. Sem agente identificado e com recuperação: 7 dias.","returnAdvice":"Meningite bacteriana não recebe alta ambulatorial. Internação com monitorização; avaliar audiometria após a alta.","alarms":["Hipotensão ou perfusão ruim.","Rebaixamento do nível de consciência ou convulsão.","Petéquias ou púrpura de instalação rápida.","Sinais de hipertensão intracraniana: vômitos, cefaleia intensa, papiledema, bradicardia com hipertensão."]},{"id":"sepse-neonatal-precoce","name":"Sepse neonatal precoce","keywords":["sepse neonatal","sepse precoce","ampicilina","gentamicina","recém-nascido","rn"],"summary":"Infecção sistêmica nas primeiras 72 horas de vida, ligada a fatores gestacionais e periparto. Ampicilina com dose para meningite mais gentamicina.","principal":"Ampicilina em dose de cobertura para meningite associada a gentamicina, iniciadas após coleta de culturas. Manter dose para SNC até excluir meningite.","sources":["sbp-neonatal25","ebserh-sepse-neonatal"],"care":["Colha hemocultura e, quando possível, cultura de líquor antes de iniciar o antibiótico.","Ampicilina com dose para meningite, por peso de nascimento e tempo de vida: abaixo de 1.200 g, 50 mg/kg de 12/12 h na primeira semana; de 1.200 a 2.000 g, 50 mg/kg de 12/12 h na primeira semana e de 8/8 h depois; acima de 2.000 g, 50 mg/kg de 8/8 h na primeira semana e de 6/6 h depois.","Gentamicina por idade gestacional e tempo de vida: até 29 semanas, 5 mg/kg de 48/48 h na primeira semana e 4 mg/kg de 36/36 h depois; de 30 a 34 semanas, 4,5 mg/kg de 36/36 h na primeira semana e 4 mg/kg de 24/24 h depois; a partir de 35 semanas, 4 mg/kg de 24/24 h.","Infunda a gentamicina em 60 minutos e monitore nível sérico de vale quando disponível.","Após 36 a 48 horas, reavalie: se a meningite foi excluída, reduza a ampicilina para a dose de sepse sem SNC.","Sinais clínicos são inespecíficos: instabilidade de temperatura, irritabilidade ou letargia, má alimentação ou vômitos."],"avoid":["Não use hemograma e PCR isolados para decidir manter antibiótico além de 48 horas em RN aparentemente bem com culturas negativas.","Não prescreva ampicilina em dose de sepse sem SNC enquanto a meningite não estiver excluída.","Não misture ampicilina e gentamicina na mesma via: são incompatíveis.","Não atrase o antibiótico em RN sintomático esperando resultado de cultura."],"evolution":"A resposta é avaliada em 36 a 48 horas, junto com culturas e evolução clínica. A duração depende do agente isolado e do foco.","returnAdvice":"Não há alta ambulatorial. Internação em unidade neonatal, com reavaliação em 36 a 48 horas para ajuste do esquema.","alarms":["Instabilidade de temperatura que não se explica.","Letargia, hipotonia ou convulsão.","Má perfusão, hipoglicemia ou acidose.","Apneia ou desconforto respiratório progressivo."]}]
+[
+  {
+    "id": "meningite-bacteriana",
+    "name": "Meningite bacteriana",
+    "keywords": [
+      "meningite",
+      "meningite bacteriana",
+      "ceftriaxona",
+      "dexametasona",
+      "punção lombar",
+      "líquor"
+    ],
+    "summary": "Meningite bacteriana comunitária: emergência hospitalar. Esquema abaixo destinado a crianças maiores de 2 meses; recém-nascidos e lactentes de até 2 meses exigem protocolo etário específico. Iniciar antimicrobianos sem atraso.",
+    "principal": "Crianças maiores de 2 meses: ceftriaxona 50 mg/kg/dose IV a cada 12 horas (100 mg/kg/dia; máximo 2 g/dose e 4 g/dia). Avaliar associação empírica de vancomicina pelo risco de resistência pneumocócica e protocolo local. Dexametasona em crianças maiores de 3 meses com forte suspeita ou confirmação, conforme critérios abaixo.",
+    "sources": [
+      "sespa-meningite26",
+      "who-meningite25",
+      "cps-meningite"
+    ],
+    "care": [
+      "Inicie o antibiótico em até 1 hora da suspeita, antes de transferir o paciente quando houver necessidade de regulação.",
+      "Colha hemocultura e, se não houver contraindicação, punção lombar antes do antibiótico — mas nenhum atraso no exame pode atrasar a dose.",
+      "Ceftriaxona IV: 50 mg/kg/dose a cada 12 horas, máximo 2.000 mg/dose (4.000 mg/dia). Não confundir dose diária com dose individual. Não extrapolar para neonatos. Se contraindicação à ceftriaxona, avaliar cefotaxima conforme idade e protocolo local.",
+      "Avaliar vancomicina empírica junto à cefalosporina em áreas/serviços com resistência pneumocócica relevante ou suspeita de pneumococo resistente (HC-UFMG 2025; OMS 2025); CPS recomenda a associação empírica em maiores de 2 meses. Quando indicada: dose inicial de 15 mg/kg/dose IV de 6/6 h (60 mg/kg/dia), ajustar por função renal, monitorização farmacocinética e protocolo institucional. Revisar após culturas e antibiograma.",
+      "Dexametasona 0,15 mg/kg/dose IV de 6/6 h (máximo 10 mg/dose), por até 4 dias, em maiores de 3 meses com forte suspeita ou confirmação de meningite bacteriana; administrar antes ou junto à primeira dose de antibiótico, sem atrasá-lo. Entre 28 dias e 3 meses, consultar especialista; não usar rotineiramente em neonatos. Manter se pneumococo ou Hib; suspender se outro agente identificado; se agente desconhecido, individualizar.",
+      "Avalie sinais de hipertensão intracraniana antes da punção e trate antes de puncionar.",
+      "Sinais de gravidade: extremidades frias, taquicardia, hipotensão, alteração do nível de consciência, dispneia.",
+      "Em lactentes até 2 meses ou risco de Listeria, não aplicar automaticamente o esquema de crianças maiores: avaliar cobertura específica para Listeria, estreptococo do grupo B e bacilos Gram-negativos com infectologia/neonatologia. Em meningite neonatal, o HC-UFMG 2025 indica ampicilina + cefotaxima; ajustar idade gestacional, dias de vida e função renal."
+    ],
+    "avoid": [
+      "Não atrase o antibiótico esperando a punção lombar.",
+      "Não puncione sem avaliar risco de herniação.",
+      "Não use dexametasona como substituto do antibiótico nem a mantenha além do esquema previsto.",
+      "Não interprete melhora inicial como cura: a duração depende do agente.",
+      "Não administrar ceftriaxona em recém-nascidos sem avaliação de contraindicações, especialmente prematuridade, hiperbilirrubinemia e necessidade de cálcio IV. Não misturar com soluções contendo cálcio."
+    ],
+    "evolution": "Duração usual dirigida ao agente e resposta: meningococo 5–7 dias; pneumococo 10–14; Hib 7–10; estreptococo do grupo B 14–21; Listeria 21; Enterobacterales 21 dias. Sem agente identificado: NICE orienta 10 dias quando líquor sugere meningite bacteriana; OMS admite considerar 7 dias em contexto não epidêmico se recuperação clínica sustentada por pelo menos 48 h (evidência muito baixa). Não automatizar alta ou duração neonatal; individualizar complicações.",
+    "returnAdvice": "Meningite bacteriana não recebe alta ambulatorial. Internação com monitorização; avaliar audiometria após a alta.",
+    "alarms": [
+      "Hipotensão ou perfusão ruim.",
+      "Rebaixamento do nível de consciência ou convulsão.",
+      "Petéquias ou púrpura de instalação rápida.",
+      "Sinais de hipertensão intracraniana: vômitos, cefaleia intensa, papiledema, bradicardia com hipertensão."
+    ]
+  },
+  {
+    "id": "sepse-neonatal-precoce",
+    "name": "Sepse neonatal precoce",
+    "keywords": [
+      "sepse neonatal",
+      "sepse precoce",
+      "ampicilina",
+      "gentamicina",
+      "recém-nascido",
+      "rn"
+    ],
+    "summary": "Infecção sistêmica nas primeiras 72 horas de vida. Ampicilina e gentamicina são esquema empírico de sepse precoce; suspeita de meningite exige avaliação de cobertura específica para SNC.",
+    "principal": "Ampicilina + gentamicina para sepse precoce conforme protocolo neonatal. Se meningite suspeita ou confirmada, avaliar ampicilina + cefotaxima (HC-UFMG 2025). Doses de ampicilina meníngea divergem entre fontes; não selecionar automaticamente sem protocolo institucional, idade gestacional, dias de vida, peso de nascimento e função renal.",
+    "sources": [
+      "sbp-neonatal25",
+      "ebserh-sepse-neonatal"
+    ],
+    "care": [
+      "Colha hemocultura e, quando possível, cultura de líquor antes de iniciar o antibiótico.",
+      "Ampicilina meníngea IV — divergência documentada, não intercambiável: SBP 2025, tabela 1: peso de nascimento <1.200 g, 50 mg/kg/dose de 12/12 h nas primeiras 4 semanas; 1.200–2.000 g, 50 mg/kg/dose de 12/12 h até 7 dias e 8/8 h após; >2.000 g, 50 mg/kg/dose de 8/8 h até 7 dias e 6/6 h após. HC-UFMG/Ebserh PRT.UTIN.039 v04 (2024, revisão prevista 17/10/2026), tabela 14: 100 mg/kg/dose nos mesmos estratos, exceto >2.000 g após 7 dias, intervalo de 6–8 h. Não combinar doses/intervalos de fontes distintas. Confirmar protocolo neonatal vigente e função renal antes de prescrever.",
+      "Gentamicina por idade gestacional e tempo de vida: até 29 semanas, 5 mg/kg de 48/48 h na primeira semana e 4 mg/kg de 36/36 h depois; de 30 a 34 semanas, 4,5 mg/kg de 36/36 h na primeira semana e 4 mg/kg de 24/24 h depois; a partir de 35 semanas, 4 mg/kg de 24/24 h.",
+      "Infunda a gentamicina em 60 minutos e monitore nível sérico de vale quando disponível.",
+      "Após 36 a 48 horas, reavalie: se a meningite foi excluída, reduza a ampicilina para a dose de sepse sem SNC.",
+      "Sinais clínicos são inespecíficos: instabilidade de temperatura, irritabilidade ou letargia, má alimentação ou vômitos.",
+      "Se meningite suspeita ou confirmada, não considerar gentamicina como cobertura suficiente de bacilos Gram-negativos no SNC; avaliar cefotaxima com equipe neonatal/infectologia conforme protocolo local, culturas e resistência."
+    ],
+    "avoid": [
+      "Não use hemograma e PCR isolados para decidir manter antibiótico além de 48 horas em RN aparentemente bem com culturas negativas.",
+      "Não prescreva ampicilina em dose de sepse sem SNC enquanto a meningite não estiver excluída.",
+      "Não misture ampicilina e gentamicina na mesma via: são incompatíveis.",
+      "Não atrase o antibiótico em RN sintomático esperando resultado de cultura.",
+      "Não aplicar automaticamente a dose meníngea de 50 ou 100 mg/kg/dose sem selecionar e confirmar a referência institucional; não extrapolar a posologia de crianças maiores para recém-nascidos."
+    ],
+    "evolution": "A resposta é avaliada em 36 a 48 horas, junto com culturas e evolução clínica. A duração depende do agente isolado e do foco.",
+    "returnAdvice": "Não há alta ambulatorial. Internação em unidade neonatal, com reavaliação em 36 a 48 horas para ajuste do esquema.",
+    "alarms": [
+      "Instabilidade de temperatura que não se explica.",
+      "Letargia, hipotonia ou convulsão.",
+      "Má perfusão, hipoglicemia ou acidose.",
+      "Apneia ou desconforto respiratório progressivo."
+    ]
+  }
+]
