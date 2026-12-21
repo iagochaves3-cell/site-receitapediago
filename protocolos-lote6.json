@@ -1,0 +1,115 @@
+[
+ {
+  "id": "gastroenterite-aguda-viral",
+  "name": "Gastroenterite Aguda (GECA) Viral",
+  "keywords": [
+   "gastroenterite",
+   "GECA",
+   "diarreia aguda",
+   "vômito",
+   "rotavírus",
+   "norovírus",
+   "zinco",
+   "plano a",
+   "plano b",
+   "desidratação por diarreia",
+   "diarreia e vômito"
+  ],
+  "summary": "Diarreia aguda, na maioria das vezes viral e autolimitada, com ou sem vômito. O tratamento é reidratação, alimentação precoce e zinco — não é antibiótico nem antidiarreico. A gravidade se mede pelo estado de hidratação.",
+  "principal": "Classifique o estado de hidratação e reidrate pelo plano A, B ou C, como no protocolo Desidratação. O que é específico da gastroenterite: zinco por 10 a 14 dias para toda criança menor de 5 anos, alimentação habitual mantida e nenhum antidiarreico. Antibiótico só na disenteria com comprometimento do estado geral, na cólera grave ou em grupos de risco.",
+  "sources": [
+   "ms-diarreia23",
+   "seup-desidratacao"
+  ],
+  "care": [
+   "Avalie estado geral, olhos, sede, lágrimas, boca e língua, sinal da prega, pulso e perda de peso. Dois ou mais sinais indicam desidratação; dois ou mais sinais com pelo menos um de letargia, incapacidade de beber ou pulso fraco indicam desidratação grave. Na dúvida entre duas classificações, trate pelo pior cenário.",
+   "O tratamento central é a reidratação — os planos A, B e C e suas doses estão no protocolo Desidratação. Aqui ficam o que é específico da gastroenterite.",
+   "Zinco por via oral, 1 vez ao dia, por 10 a 14 dias, para toda criança menor de 5 anos com diarreia: 10 mg/dia até 6 meses e 20 mg/dia de 6 meses a menores de 5 anos. Manter até completar o curso, mesmo que a diarreia pare antes.",
+   "Alimentação habitual mantida durante e depois da diarreia, com reintrodução precoce da dieta para a idade. No aleitamento materno exclusivo, o único líquido além do leite é o soro de reidratação oral. Não suspender o aleitamento, não diluir a fórmula e não adoçar chá ou suco.",
+   "Oferecer líquidos após cada evacuação e cada vômito, em pequenas quantidades e com mais frequência: água, chá, suco, água de coco, sopa ou soro de reidratação oral. Menores de 1 ano, 50 a 100 mL; de 1 a 10 anos, 100 a 200 mL; acima de 10 anos, o quanto aceitarem. Evitar refrigerante.",
+   "Vômitos persistentes que impedem a reidratação oral no plano B: uma dose de ondansetrona por via oral — de 6 meses a 2 anos, 2 mg (0,2 a 0,4 mg/kg); acima de 2 até 10 anos ou até 30 kg, 4 mg; acima de 10 anos ou mais de 30 kg, 8 mg. A SEUP usa 0,15 mg/kg até o máximo de 6 a 8 mg, com prova de tolerância após 20 minutos. Evitar em risco de prolongamento do QT.",
+   "Sangue nas fezes com comprometimento do estado geral, febre alta persistente, dor abdominal, tenesmo ou comprometimento sistêmico configuram disenteria e exigem antibiótico, depois de reidratar. Crianças até 30 kg (até 10 anos), a partir de 3 meses e sem imunodeficiência: azitromicina 10 mg/kg/dia no primeiro dia e 5 mg/kg/dia por mais 4 dias, ou ceftriaxona 50 mg/kg intramuscular 1 vez ao dia por 3 a 5 dias. Acima de 30 kg: ciprofloxacino 500 mg de 12 em 12 horas por 3 dias, ou ceftriaxona 50 a 100 mg/kg intramuscular. Menores de 3 meses ou imunodeficientes: ceftriaxona 50 a 100 mg/kg venosa 1 vez ao dia, com a primeira dose intramuscular e encaminhamento ao hospital.",
+   "Se o sangue nas fezes persistir após 48 horas de antibiótico em criança até 10 anos, encaminhar para internação. Em maior de 10 anos com estado geral bom, seguir os planos de reidratação sem antibiótico; com estado geral comprometido, ceftriaxona 50 a 100 mg/kg intramuscular 1 vez ao dia por 3 a 5 dias ou internação.",
+   "Diarreia com 14 dias ou mais é diarreia persistente. Encaminhar à unidade hospitalar se a criança tiver menos de 6 meses ou sinais de desidratação, reidratando antes de transferir; acima de 6 meses e sem desidratação, encaminhar para consulta médica. Nesse grupo, pesquisar giárdia (metronidazol 15 mg/kg/dia em 3 tomadas por 5 dias) e amebíase (metronidazol 50 mg/kg/dia em 3 tomadas por 10 dias), só com o agente identificado nas fezes.",
+   "Perdas em curso na fase de manutenção, se estiver repondo por via oral: cerca de 5 a 10 mL/kg por evacuação diarreica e 2 a 5 mL/kg por vômito.",
+   "Desnutrição grave muda a conduta: reidratar e encaminhar ao serviço de saúde, com envelopes de soro para o trajeto.",
+   "Orientar a família a reconhecer os sinais de desidratação, preparar o soro em casa e higienizar mãos, água e alimentos. A prevenção é vacina de rotavírus, aleitamento materno e saneamento.",
+   "Sinais de alerta para levar imediatamente ao serviço de saúde: piora da diarreia, vômitos repetidos, sangue nas fezes, diminuição da diurese, muita sede, recusa de alimentos, e não melhorar em 2 dias."
+  ],
+  "avoid": [
+   "Não usar antidiarreico (loperamida e similares) em criança: não é indicado em nenhuma fase do tratamento.",
+   "Não usar antibiótico de rotina na diarreia aguda sem sangue: na maioria é viral, e o antibiótico sem indicação seleciona resistência e não encurta o quadro.",
+   "Não usar antiparasitário sem identificação do agente nas fezes.",
+   "Não suspender a alimentação nem o aleitamento materno, e não diluir a fórmula.",
+   "Não expandir volume com solução glicosada isolada.",
+   "Não dar alta do plano B antes da reidratação completa.",
+   "Não fazer reidratação oral se houver desidratação grave, instabilidade hemodinâmica, suspeita de íleo paralítico, rebaixamento do nível de consciência com risco de aspiração, perdas acima de 10 mL/kg/hora ou limitação de absorção intestinal.",
+   "Não indicar reidratação venosa rápida em menor de 3 meses, com instabilidade hemodinâmica ou com sódio abaixo de 130 ou acima de 150 mEq/L."
+  ],
+  "evolution": "A maioria resolve em 3 a 7 dias só com reidratação, alimentação e zinco. Diarreia que passa de 14 dias, sangue persistente, perda de peso ou vômitos que impedem a via oral mudam o diagnóstico e exigem investigação. Desidratação grave não tratada evolui para choque.",
+  "returnAdvice": "Voltar imediatamente se houver sangue nas fezes, vômitos repetidos que impedem beber, ausência de urina por mais de 8 horas, muita sede, choro sem lágrimas, olhos fundos, sonolência fora do normal ou piora da diarreia. Reavaliar em 2 dias se não houver melhora. Manter o zinco até completar 10 a 14 dias, mesmo que a diarreia pare antes.",
+  "alarms": [
+   "Letargia, hipotonia, coma ou incapacidade de beber.",
+   "Pulso fraco ou ausente e enchimento capilar prolongado.",
+   "Sinal da prega que desaparece em mais de 2 segundos.",
+   "Ausência de diurese ou urina muito concentrada.",
+   "Sangue nas fezes com comprometimento do estado geral.",
+   "Vômitos biliosos ou distensão abdominal.",
+   "Convulsão, que pode indicar distúrbio de sódio ou hipoglicemia."
+  ]
+ },
+ {
+  "id": "apendicite-aguda",
+  "name": "Apendicite Aguda",
+  "keywords": [
+   "apendicite",
+   "dor abdominal",
+   "fossa ilíaca direita",
+   "FID",
+   "Alvarado",
+   "PAS",
+   "apendicectomia",
+   "abdome agudo",
+   "Blumberg"
+  ],
+  "summary": "Inflamação aguda do apêndice cecal, a principal causa cirúrgica de dor abdominal na criança acima de 5 anos. O diagnóstico é clínico, apoiado por escore e ecografia; o tratamento é cirurgia urgente com profilaxia antibiótica.",
+  "principal": "Suspeita clínica + escore (Alvarado ou PAS) definem o caminho: escore alto vai direto para o cirurgião, escore intermediário pede ecografia abdominal. Apendicectomia urgente, com cefoxitina 40 mg/kg venosa até 60 minutos antes da incisão na forma não complicada.",
+  "sources": [
+   "seup-abdome",
+   "ebserh-ufgd-cirurgia"
+  ],
+  "care": [
+   "Dor que começa periumbilical ou epigástrica e migra para a fossa ilíaca direita, anorexia, náusea e vômito, com febre moderada (em geral 38 a 38,5 °C) que aparece horas depois da dor. Febre alta desde o início sugere outro diagnóstico. A posição retrocecal pode dar dor lombar ou irritação do psoas, sem dor típica em fossa ilíaca.",
+   "Exame abdominal com dor localizada em fossa ilíaca direita, dor à descompressão (Blumberg), dor à tosse, à percussão ou ao saltar. Quanto mais nova a criança, menos confiáveis são os sinais clínicos de apendicite.",
+   "Escore de Alvarado: anorexia, náusea ou vômito, migração da dor para fossa ilíaca direita, dor à palpação em fossa ilíaca direita, Blumberg, temperatura acima de 37,3 °C, leucocitose acima de 10.000/mm³ e neutrofilia acima de 7.500/mm³. Baixo risco de 1 a 4 pontos: alta com observação domiciliar; intermediário de 5 a 6 pontos: observação hospitalar e exames; alto de 7 a 10 pontos: tratamento cirúrgico.",
+   "Escore Pediátrico de Apendicite (PAS, de Samuel): temperatura acima de 37,3 °C, anorexia, náusea ou vômito, migração da dor para fossa ilíaca direita, dor em fossa ilíaca direita à tosse, percussão ou ao saltar, dor à palpação superficial em fossa ilíaca direita, leucocitose e neutrofilia. Baixa probabilidade de 1 a 3 pontos; intermediária de 4 a 7 pontos, com ecografia; alta de 8 a 10 pontos, avisar o cirurgião. PAS com ecografia seletiva tem sensibilidade e especificidade em torno de 94%.",
+   "Ecografia abdominal é o exame de imagem de escolha na suspeita de apendicite: sensibilidade de 98% quando o apêndice é visualizado, caindo para 50% quando não é. Sinais indiretos ajudam: flegmão local, gordura pericecal hiperecoica e líquido livre moderado ou abundante.",
+   "Tomografia abdominal é a segunda escolha: considerar quando há clínica de apendicite, leucocitose e ecografia duvidosa ou negativa, sobretudo em criança obesa. Radiografia de abdome só na suspeita de obstrução ou perfuração de víscera oca; radiografia de tórax na suspeita de pneumonia.",
+   "Hemograma com leucocitose acima de 10.000/mm³ e neutrófilos acima de 7.500/mm³ apoiam o diagnóstico. PCR e procalcitonina rendem mais para separar quadros complicados dos não complicados.",
+   "Manter jejum se a cirurgia não estiver descartada, hidratar e tratar a dor conforme a intensidade. Sonda nasogástrica aberta para bolsa em vômitos biliosos intensos ou frequentes, distensão abdominal importante e antes da cirurgia em quadro obstrutivo.",
+   "Profilaxia antibiótica na apendicite não complicada: cefoxitina 40 mg/kg venosa, em dose única, até 60 minutos antes da incisão. No protocolo da EBSERH/HU-UFGD a dose é a mesma, 40 mg/kg EV, com repique a cada 2 horas durante o procedimento e manutenção por 24 horas.",
+   "Alérgico a betalactâmico: gentamicina 5 mg/kg + metronidazol 10 mg/kg, ambos em infusão de 30 a 60 minutos. A EBSERH/HU-UFGD traz amicacina 15 mg/kg com metronidazol 10 mg/kg como alternativa.",
+   "Apendicite complicada (perfurada, com abscesso): piperacilina-tazobactam abaixo de 40 kg 100 mg/kg a cada 8 horas e acima de 40 kg 4 g a cada 8 horas, ou meropenem 20 mg/kg a cada 8 horas. Seguir conforme o protocolo do serviço cirúrgico e a resistência local.",
+   "Tratamento é cirúrgico e urgente após a profilaxia. Na apendicite complicada, o antibiótico continua no pós-operatório conforme o achado cirúrgico.",
+   "Criança com sinais de choque ou sepse segue o protocolo de sepse, não a via de dor abdominal. Dor abdominal pode ter causa extra-abdominal — pneumonia, por exemplo: sempre examinar o tórax."
+  ],
+  "avoid": [
+   "Não dar antibiótico no consultório ou na emergência sem diagnóstico definido: além de não tratar, mascara a evolução e atrasa a cirurgia.",
+   "Não excluir apendicite por ecografia negativa quando a clínica é forte: a sensibilidade cai muito quando o apêndice não é visualizado. Reavaliar e considerar tomografia.",
+   "Não dar alta com dúvida diagnóstica sem plano explícito de reavaliação e sem orientação de retorno.",
+   "Não atrasar a cirurgia por repetir exames de imagem em criança com escore alto e sinais de peritonite.",
+   "Não usar apenas analgesia como solução: a dor controlada não substitui a avaliação cirúrgica, e analgesia adequada não mascara os achados peritoneais.",
+   "Não deixar a criança comer se a cirurgia não estiver descartada."
+  ],
+  "evolution": "Não tratada, evolui para perfuração, abscesso e peritonite, com pior prognóstico. A recuperação após apendicectomia não complicada costuma ser rápida, com alta precoce e retorno à dieta em poucos dias. Febre persistente, íleo prolongado ou dor crescente no pós-operatório sugerem complicação infecciosa e pedem reavaliação.",
+  "returnAdvice": "Toda criança com dor abdominal que piora, dor localizada em fossa ilíaca direita ou febre deve ser reavaliada presencialmente. Se a hipótese não foi confirmada, retorno em 24 horas ou antes se a dor aumentar, surgir vômitos biliosos, febre alta ou parar de eliminar gases e fezes.",
+  "alarms": [
+   "Defesa generalizada, abdome rígido ou dor à descompressão difusa — peritonite.",
+   "Vômitos biliosos ou fezes ausentes com distensão abdominal — obstrução.",
+   "Febre alta com calafrios e queda do estado geral.",
+   "Dor que acorda a criança à noite ou impede o sono.",
+   "Sinais de choque: taquicardia, enchimento capilar prolongado, hipotensão.",
+   "Massa palpável em fossa ilíaca direita ou ao toque — abscesso ou plastão."
+  ]
+ }
+]
