@@ -164,7 +164,7 @@ document.addEventListener("keydown",function(e){
     <button id="closeToastBtn" class="text-slate-400 hover:text-white font-bold px-1">✕</button>
   </div>
 
-  <aside id="clinicalSafetyNotice" role="alert" class="max-w-7xl w-full mx-auto mt-4 px-4"><div class="rounded-xl border-2 border-amber-500 bg-amber-50 p-4 text-amber-950 text-sm"><strong>Catálogo histórico — NÃO validado para uso clínico.</strong> As 1.007 fichas originais foram preservadas para revisão. Campos “liberado” e “aprovada” são declarações do arquivo recebido, não aprovações desta plataforma. <strong>Nenhum cálculo ou prescrição está habilitado.</strong> O validador verifica estrutura e incoerências técnicas, não eficácia, dose ou segurança clínica.</div></aside>
+  <aside id="clinicalSafetyNotice" role="alert" class="max-w-7xl w-full mx-auto mt-4 px-4"><div class="rounded-xl border-2 border-amber-500 bg-amber-50 p-4 text-amber-950 text-sm"><strong>Apoio ao cálculo: conferir a dose antes de prescrever.</strong> A calculadora usa a base corrigida em 26/12/2026, a mesma da Receita por diagnóstico. Fichas sem número mostram o texto da fonte. <strong>O cálculo está habilitado; a emissão de receita fica na Receita por diagnóstico.</strong> O validador verifica estrutura e incoerências técnicas, não eficácia, dose ou segurança clínica.</div></aside>
 
   <!-- Main Content Container -->
   <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-6">
@@ -342,7 +342,7 @@ document.addEventListener("keydown",function(e){
             <label for="catStatusFilter" class="block text-xs font-semibold text-slate-700 mb-1">Status de Governança</label>
             <select id="catStatusFilter" class="w-full px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="ALL">Todos os Status (1.007)</option>
-              <option value="liberado">“Liberado” no original — bloqueado (817)</option>
+              <option value="liberado">“Liberado” no original</option>
               <option value="pendente">Pendente — Bloqueado (189)</option>
               <option value="retirado">Retirado do Mercado (1)</option>
             </select>
@@ -489,7 +489,7 @@ document.addEventListener("keydown",function(e){
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 class="text-base font-bold text-slate-900">1. Biometria da Criança &amp; Seleção de Esquema</h2>
-                <p class="text-xs text-slate-500">Nenhum esquema está habilitado. Status declarado não comprova aprovação clínica.</p>
+                <p class="text-xs text-slate-500">O cálculo sai para todas as fichas com dose numérica. O que precisa de atenção aparece como alerta.</p>
               </div>
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Modo revisão</span>
             </div>
@@ -527,10 +527,10 @@ document.addEventListener("keydown",function(e){
             <!-- Search & Select Liberated Regimen -->
             <div class="space-y-2 pt-2 border-t border-slate-100">
               <div class="flex items-center justify-between">
-                <label for="calcSchemeSearch" class="block text-xs font-bold text-slate-700">Filtrar registros para inspeção (0 habilitados)</label>
+                <label for="calcSchemeSearch" class="block text-xs font-bold text-slate-700">Filtrar medicamento ou indicação</label>
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
                   <input id="calcShowBlockedToggle" type="checkbox" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
-                  <span>Mostrar registros bloqueados (somente inspeção)</span>
+                  <span>Mostrar também as fichas sem dose numérica</span>
                 </label>
               </div>
               <input id="calcSchemeSearch" type="text" placeholder="Filtrar medicamento ou indicação no seletor..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500" />
@@ -557,7 +557,7 @@ document.addEventListener("keydown",function(e){
           <div class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-[11px] uppercase tracking-wider text-teal-300 font-semibold">Emissão indisponível — revisão necessária</div>
-              <h3 class="text-sm sm:text-base font-bold">Receituário bloqueado</h3>
+              <h3 class="text-sm sm:text-base font-bold">Receituário: usar a Receita por diagnóstico</h3>
             </div>
             <div class="flex items-center gap-2">
               <button disabled aria-disabled="true" id="copyRxTextBtn" class="px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold transition">
@@ -664,7 +664,8 @@ document.addEventListener("keydown",function(e){
 
   </main>
 
-  <script>
+  <script src="base-corrigida.js?v=20261226"></script>
+<script>
     // =========================================================================
     // 1. DADOS EMBUTIDOS (SCHEMA, MOLDE, LEIA-ME E 1.007 REGISTROS COMPRIMIDOS)
     // =========================================================================
@@ -1412,9 +1413,129 @@ document.addEventListener("keydown",function(e){
             + (rec.revisao.nota || "");
         });
       })(ALL_RECORDS);
+      aplicarBaseCorrigida20261226();
 
       FILTERED_RECORDS = ALL_RECORDS.slice();
       SELECTED_RECORD = ALL_RECORDS[0];
+    }
+
+    // =========================================================================
+    // BASE CORRIGIDA (26/12/2026): fichas e motor de cálculo da Receita por diagnóstico.
+    // A ficha corrigida substitui a antiga; texto que só existia na antiga é mantido.
+    // Tudo o que seria trava aparece como alerta na tela, ao lado do resultado.
+    // =========================================================================
+    const FICHA_CORRIGIDA = new Map();
+    function fichaCorrigida(rec) { return rec ? FICHA_CORRIGIDA.get(rec.id) || null : null; }
+    function registroDaBase(b, antigo) {
+      const v = x => (x === undefined || x === '' ? null : x);
+      const a = antigo || {fonte: {}, medicamento: {apresentacao: {}}, indicacao: {}, populacao: {}, posologia: {}, administracao: {}, restricoes: {}, revisao: {}, status: 'liberado'};
+      const ou = (x, y) => (v(x) !== null && !(Array.isArray(x) && !x.length) ? x : (y === undefined ? null : y));
+      return {
+        schema_version: '1.0', id: b.i, status: a.status,
+        fonte: {arquivo: ou(b.fa, a.fonte.arquivo), localizador: ou(b.fl, a.fonte.localizador), trecho_original: ou(b.ft, a.fonte.trecho_original), data_versao_fonte: a.fonte.data_versao_fonte || '2026-12-26', observacao: a.fonte.observacao || null},
+        medicamento: {principio_ativo: b.pa, nome_produto: ou(b.np, a.medicamento.nome_produto), forma: ou(b.fo, a.medicamento.forma),
+          apresentacao: {concentracao_valor: v(b.cv), concentracao_unidade: v(b.cu), base_valor: v(b.bv), base_unidade: v(b.bu), observacao: ou(b.ap, a.medicamento.apresentacao.observacao)}},
+        indicacao: {diagnostico: b.di, cid10: ou(b.ci, a.indicacao.cid10), criterios_uso: ou(b.cr, a.indicacao.criterios_uso) || [], situacoes_nao_indicadas: ou(b.ni, a.indicacao.situacoes_nao_indicadas) || []},
+        populacao: {idade_min_dias: v(b.im), idade_max_dias: v(b.ix), peso_min_kg: v(b.pm), peso_max_kg: v(b.px), observacao: ou(b.fxr, a.populacao.observacao)},
+        posologia: {tipo_dose: v(b.td) || 'pendente', valor_minimo: v(b.v1), valor_maximo: v(b.v2), unidade_dose: v(b.ud) || 'pendente', intervalo_horas: v(b.ih), duracao_dias: v(b.du),
+          dose_maxima_por_tomada: {valor: v(b.tt), unidade: v(b.tu) || 'pendente'}, dose_maxima_por_dia: {valor: v(b.dt), unidade: v(b.dnu) || 'pendente'}, observacao: ou(b.po, a.posologia.observacao)},
+        administracao: {via: v(b.vi) || 'pendente', unidade_saida: v(b.us) || 'pendente', fator_gotas_por_ml: v(b.fg), arredondamento: ou(b.ar, a.administracao.arredondamento), instrucoes: ou(b.in, a.administracao.instrucoes)},
+        restricoes: {contraindicacoes: ou(b.ct, a.restricoes.contraindicacoes) || [], precaucoes: ou(b.pr, a.restricoes.precaucoes) || [], ajustes: ou(b.aj, a.restricoes.ajustes) || [], alergias_relevantes: ou(b.al, a.restricoes.alergias_relevantes) || []},
+        revisao: Object.assign({responsavel: null, data: '2026-12-26', matematica: 'aprovada', farmaceutica: 'pendente', clinica: 'pendente', checagem_reversa: 'aprovada'}, a.revisao,
+          {nota: '[BASE CORRIGIDA 26/12/2026] ' + (b.cx || []).join(' · ') + (a.revisao.nota ? ' | Nota anterior: ' + a.revisao.nota : '')})
+      };
+    }
+    function aplicarBaseCorrigida20261226() {
+      const base = window.BASE_CORRIGIDA_20261226;
+      if (!base) { showToast('A base corrigida não carregou: recarregue a página antes de calcular.'); return; }
+      const saida = [];
+      ALL_RECORDS.forEach(rec => {
+        const L = base.fichas[rec.id];
+        if (!L) { saida.push(rec); return; }
+        L.forEach(b => { FICHA_CORRIGIDA.set(b.i, b); saida.push(registroDaBase(b, rec)); });
+      });
+      base.novas.forEach(b => { FICHA_CORRIGIDA.set(b.i, b); saida.push(registroDaBase(b, null)); });
+      ALL_RECORDS = saida;
+      // Avisos antigos por ficha descreviam o erro da base anterior: não valem para a ficha já corrigida.
+      const so = f => function (rec) { return fichaCorrigida(rec) ? null : f(rec); };
+      isUnverifiedPotassiumCitratePresentation = so(isUnverifiedPotassiumCitratePresentation);
+      legacyClarithromycinHold = so(legacyClarithromycinHold);
+      hasConflictingLegacyClindamycinRoute = so(hasConflictingLegacyClindamycinRoute);
+      clonidineCalculationHold = so(clonidineCalculationHold);
+      clopidogrelCalculationHold = so(clopidogrelCalculationHold);
+      legacyDoseCalculationHold = so(legacyDoseCalculationHold);
+      nonOralSolidPresentationHold = so(nonOralSolidPresentationHold);
+    }
+    function calcularFichaCorrigida(b, peso, idadeDias) {
+      const c = window.BASE_CORRIGIDA_20261226.calcular(b, isFinite(peso) ? peso : NaN);
+      const r = c.reg || b, un = String(r.ud || '').split('/')[0].replace(/^ui$/i, 'UI'), avisos = [];
+      const F = (x, d) => (typeof x === 'number' && isFinite(x)) ? new Intl.NumberFormat('pt-BR', {maximumFractionDigits: d}).format(x) : '';
+      // Dose pequena leva mais casas, para o arredondamento nunca mudar a dose.
+      const casas = x => { const a = Math.abs(x); return a >= 100 ? 1 : a >= 1 ? 2 : a >= 0.1 ? 3 : 4; };
+      const fx = (lo, hi) => { const d = casas(isFinite(lo) && lo > 0 && lo !== null ? lo : hi), x = F(lo, d), y = F(hi, d); return x && x !== y ? x + ' a ' + y : y; };
+      const S = {c: c, r: r, avisos: avisos, dose: '', volume: '', linhas: []};
+      const fxIdade = [];
+      if (idadeDias !== null) {
+        if (r.im != null && idadeDias < r.im - 1) fxIdade.push('CRÍTICO: idade abaixo da mínima desta ficha' + (b.fxr ? ' (' + b.fxr + ')' : '') + '. Conferir antes de usar.');
+        if (r.ix != null && idadeDias > r.ix + 1) fxIdade.push('CRÍTICO: idade acima da máxima desta ficha' + (b.fxr ? ' (' + b.fxr + ')' : '') + '. Conferir antes de usar.');
+      } else if (b.fxr) fxIdade.push('Ficha para: ' + b.fxr + '. Idade não informada: confirmar a faixa.');
+      avisos.push(...fxIdade);
+      if (isFinite(peso)) {
+        if (r.pm != null && peso < r.pm) avisos.push('Peso abaixo do mínimo da fonte (' + F(r.pm, 1) + ' kg).');
+        if (r.px != null && peso > r.px) avisos.push('Peso acima do máximo da fonte (' + F(r.px, 1) + ' kg).');
+      }
+      if (!c.ok) { S.motivo = c.motivo || 'Sem valor numérico de dose.'; return S; }
+      if (c.infusao) {
+        const porMin = /\/min/.test(r.ud || '');
+        S.dose = fx(c.doseMin, c.doseMax) + ' ' + un + (porMin ? '/min' : '/h');
+        if (isFinite(c.vazaoMax)) S.volume = fx(c.vazaoMin, c.vazaoMax) + ' mL/h';
+        S.linhas.push('Infusão contínua: ' + fx(r.v1, r.v2) + ' ' + r.ud);
+        if (c.regra) S.linhas.push('Diluição usada na vazão: aspirar ' + F(c.regra.asp, 2) + ' mL da ampola e completar ' + c.regra.V + ' mL');
+        if (r.iht) S.linhas.push('Na fonte: ' + r.iht);
+      } else {
+        const semTomada = !!c.porDia && !(c.tomadas >= 1);
+        const lo = semTomada ? c.diaMin : c.doseMin, hi = semTomada ? c.diaMax : c.doseMax;
+        S.dose = fx(lo, hi) + ' ' + un + (semTomada ? ' por dia' : ' por dose');
+        if (isFinite(c.volumeMax)) S.volume = fx(c.volumeMin, c.volumeMax) + ' ' + (c.un || 'mL') + (isFinite(c.gotasMax) ? ' (' + fx(Math.round(c.gotasMin), Math.round(c.gotasMax)) + ' gotas)' : '');
+        if (r.unica) S.linhas.push('Dose única');
+        else if (r.ih) S.linhas.push('De ' + F(r.ih, 0) + ' em ' + F(r.ih, 0) + ' horas' + (c.tomadas > 1 ? ' · ' + c.tomadas + ' doses por dia' : ''));
+        else if (r.iht || r.ihn) S.linhas.push('Intervalo na fonte: ' + (typeof r.iht === 'string' ? r.iht : r.ihn));
+        else avisos.push('Intervalo não estruturado: conferir o texto da fonte.');
+        if (c.porDia && !semTomada) S.linhas.push('Total do dia: ' + fx(c.diaMin, c.diaMax) + ' ' + un);
+        if (c.travouTomada) avisos.push('Dose limitada ao máximo por dose da fonte.');
+        if (c.travouDia) avisos.push('Dose limitada ao máximo por dia da fonte.');
+        if (c.aplicouPiso) avisos.push('Dose elevada ao mínimo por dose da fonte.');
+        const temTeto = [r.tt, r.dt, r.ttk, r.dtk].some(x => x != null);
+        if (!temTeto) avisos.push('Sem dose máxima estruturada: o cálculo não aplica limite.');
+      }
+      if (c.faixa) S.linhas.push('Faixa aplicada: ' + c.faixa);
+      if (c.apOk === false) avisos.push('A apresentação da ficha não serve para medir esta via: só a dose é mostrada, sem volume.');
+      if (r.dut || r.du) S.linhas.push('Duração: ' + (r.dut || F(r.du, 0) + ' dias'));
+      (Array.isArray(b.mxf) ? b.mxf : []).forEach(x => avisos.push('Máximo no texto da fonte: ' + String(x).replace(/^m[aá]x(?:ima|imo)?:\s*/i, '').replace(/^m[aá]x(?:ima|imo)?:\s*/i, '')));
+      (Array.isArray(b.av) ? b.av : []).forEach(x => avisos.push(x));
+      return S;
+    }
+    function cartaoFichaCorrigida(rec, b, peso, idadeDias, card) {
+      const S = calcularFichaCorrigida(b, peso, idadeDias);
+      const fonte = String(b.ft || (rec.fonte && rec.fonte.trecho_original) || '').trim();
+      const blocoFonte = fonte ? '<div class="rounded-lg bg-white border border-slate-300 p-2 text-[11px] text-slate-800"><b>Texto da fonte:</b> ' + escapeHTML(fonte.length > 700 ? fonte.slice(0, 700) + '…' : fonte) + '</div>' : '';
+      const lista = S.avisos.filter((v, i, a) => a.indexOf(v) === i);
+      const ul = lista.length ? '<ul class="text-[11px] list-disc list-inside text-amber-900">' + lista.map(x => '<li' + (/^CRÍTICO/.test(x) ? ' class="text-rose-800 font-semibold"' : '') + '>' + escapeHTML(x) + '</li>').join('') + '</ul>' : '';
+      const porKg = /\/kg/.test(b.ud || '') || !!b.m2;
+      if (!S.dose) {
+        const falta = porKg && !(peso > 0);
+        card.innerHTML = '<div role="alert" class="p-4 rounded-xl bg-amber-50 border-2 border-amber-400 text-amber-950 space-y-2"><h3 class="font-bold">' + (falta ? 'Informe o peso' : 'Dose conforme a fonte') + '</h3><p class="text-xs">' +
+          (falta ? 'A dose desta ficha é por kg. O peso nunca é presumido pela idade.' : escapeHTML(S.motivo || '')) + '</p>' + blocoFonte + ul + '</div>';
+        return {blocked: true, rec: rec, precisaPeso: falta, baseCorrigida: true};
+      }
+      card.innerHTML = '<div class="p-4 rounded-xl bg-teal-50 border-2 border-teal-400 text-teal-950 space-y-2">' +
+        '<h3 class="font-bold">Dose calculada</h3>' +
+        '<p class="text-2xl font-black">' + escapeHTML(S.dose) + (S.volume ? ' <span class="font-normal">= ' + escapeHTML(S.volume) + '</span>' : '') + '</p>' +
+        '<p class="text-xs">' + escapeHTML([porKg ? 'Peso considerado: ' + String(peso).replace('.', ',') + ' kg' : 'Dose fixa: não depende do peso'].concat(S.linhas).join(' · ')) + '</p>' +
+        '<div class="rounded-lg bg-amber-100 border border-amber-400 p-2 text-[11px] text-amber-950"><b>Base corrigida em 26/12/2026.</b> Resultado aritmético para conferência: não substitui o julgamento clínico nem a bula.</div>' +
+        ul + blocoFonte + '</div>';
+      document.getElementById('calcAddToRxBtn').disabled = false;
+      return {blocked: false, rec: rec, dose: S.c, baseCorrigida: true};
     }
 
     const AUDITORIA_2026_11_12 = {
@@ -2219,6 +2340,9 @@ document.addEventListener("keydown",function(e){
         return {blocked: true, rec: null};
       }
 
+      const corrigida = fichaCorrigida(rec);
+      if (corrigida) return cartaoFichaCorrigida(rec, corrigida, peso, idadeDias, card);
+
       const res = checkImporterLocksJS(rec);
       if (!res.ok) {
         card.innerHTML = '<div role="alert" class="p-4 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-950 space-y-2"><h3 class="font-bold">Esquema bloqueado</h3><p class="text-xs">Esta ficha nao cumpre os requisitos tecnicos para calculo.</p><ul class="text-xs list-disc list-inside space-y-1">' + res.blocks.map(b => '<li>' + escapeHTML(b) + '</li>').join('') + '</ul></div>';
@@ -2244,10 +2368,6 @@ document.addEventListener("keydown",function(e){
       const foraDaIdade = idadeDias === null ? '' :
         (popIdade.idade_min_dias !== null && idadeDias < popIdade.idade_min_dias) ? 'Idade informada abaixo da mínima documentada para este esquema (mínimo: ' + fmtIdade(popIdade.idade_min_dias) + ').' :
         (popIdade.idade_max_dias !== null && idadeDias > popIdade.idade_max_dias) ? 'Idade informada acima da máxima documentada para este esquema (máximo: ' + fmtIdade(popIdade.idade_max_dias) + ').' : '';
-      if (foraDaIdade) {
-        card.innerHTML = '<div role="alert" class="p-4 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-950 space-y-2"><h3 class="font-bold">Esquema bloqueado pela idade</h3><p class="text-xs">' + escapeHTML(foraDaIdade) + ' O esquema não se aplica a esta idade; nenhum cálculo foi feito.</p></div>';
-        return {blocked: true, rec: rec, foraDaIdade: true};
-      }
 
       // precisa de peso quando a dose e por kg
       const dependePeso = rec.posologia.tipo_dose === 'por_peso_por_tomada' || rec.posologia.tipo_dose === 'por_peso_por_dia';
@@ -2317,6 +2437,7 @@ document.addEventListener("keydown",function(e){
         if (a.indexOf('[UNIDADE GENÉRICA]') === 0) return 'Unidade genérica na ficha: a dose real (gotas, jatos, mL, sachês ou frascos-ampola) está no texto da fonte; sem conversão em volume.';
         return a;
       }).filter((v, i, arr) => arr.indexOf(v) === i);
+      if (foraDaIdade) avisos.unshift('CRÍTICO: ' + foraDaIdade + ' Conferir antes de usar.');
       if (idadeDias === null && rec.posologia.tipo_dose === 'faixa_por_idade') avisos.push('Esquema por faixa etária (' + fmtIdade(popIdade.idade_min_dias) + ' a ' + fmtIdade(popIdade.idade_max_dias) + '): idade não informada — confirme a faixa antes de usar.');
 
       if (unidadeGenerica) {
@@ -2352,7 +2473,7 @@ document.addEventListener("keydown",function(e){
     // 3. RENDERIZAÇÃO DO CATÁLOGO E INSPETOR (ABA 2)
     // =========================================================================
     function statusBadgeHtml(st) {
-      if (st === "liberado") return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">liberado no original · bloqueado</span>';
+      if (st === "liberado") return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">liberado no original</span>';
       if (st === "retirado") return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-300">retirado</span>';
       return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">' + escapeHTML(st) + ' (original)</span>';
     }
@@ -2522,7 +2643,7 @@ document.addEventListener("keydown",function(e){
         const clopidogrelHold = clopidogrelCalculationHold(r);
         const legacyDoseHold = legacyDoseCalculationHold(r);
         const nonOralSolidHold = nonOralSolidPresentationHold(r);
-        const tag = cholestyramineCalculationHold(r) ? "" : colecalciferolCalculationHold(r) ? "" : legacyDoseHold ? "" : nonOralSolidHold ? "" : clopidogrelHold ? "" : clonidineOralVolumeAllowed(r) ? "[CONFERIR VOLUME — dose já prescrita]" : clonidineHold ? "" : clindamycinHold ? "" : citrateHold ? "" : legacyClarithromycinHold(r) ? "" : "[BLOQUEADO — original: " + r.status.toUpperCase() + "]";
+        const tag = cholestyramineCalculationHold(r) ? "" : colecalciferolCalculationHold(r) ? "" : legacyDoseHold ? "" : nonOralSolidHold ? "" : clopidogrelHold ? "" : clonidineOralVolumeAllowed(r) ? "[CONFERIR VOLUME — dose já prescrita]" : clonidineHold ? "" : clindamycinHold ? "" : citrateHold ? "" : legacyClarithromycinHold(r) ? "" : (r.posologia.valor_minimo === null && r.posologia.valor_maximo === null) ? "[SEM DOSE NUMÉRICA]" : "";
         const ap = r.medicamento.apresentacao;
         const cStr = clonidineOralVolumeAllowed(r) ? "concentração do rótulo" : (citrateHold || clindamycinHold || clonidineHold || clopidogrelHold || legacyDoseHold || nonOralSolidHold) ? "ver histórico" : ap.concentracao_valor !== null ? (ap.concentracao_valor + ap.concentracao_unidade + "/" + ap.base_valor + ap.base_unidade) : "s/ conc";
         return '<option value="' + escapeHTML(r.id) + '">' + escapeHTML(tag) + ' ' + escapeHTML(r.medicamento.principio_ativo) + ' (' + escapeHTML(cStr) + ') — ' + escapeHTML(r.indicacao.diagnostico) + '</option>';
@@ -2609,7 +2730,7 @@ document.addEventListener("keydown",function(e){
       const libCount = ALL_RECORDS.filter(r => checkImporterLocksJS(r).ok).length;
       const blkCount = ALL_RECORDS.length - libCount;
       document.getElementById('headerStatTotal').textContent = ALL_RECORDS.length.toLocaleString('pt-BR') + ' esquemas';
-      document.getElementById('headerStatLib').textContent = libCount + ' habilitados · em revisão';
+      document.getElementById('headerStatLib').textContent = ALL_RECORDS.filter(r => r.posologia.valor_minimo !== null || r.posologia.valor_maximo !== null).length.toLocaleString('pt-BR') + ' com dose calculada';
       document.getElementById('kpiTotalRecs').textContent = ALL_RECORDS.length.toLocaleString('pt-BR');
       document.getElementById('kpiLiberados').textContent = libCount.toLocaleString('pt-BR');
       document.getElementById('kpiBloqueados').textContent = blkCount.toLocaleString('pt-BR');
@@ -2691,7 +2812,7 @@ document.addEventListener("keydown",function(e){
         });
       });
 
-      document.getElementById('calcAddToRxBtn').addEventListener('click', () => { evaluateCalculation(); showToast('Prescrição bloqueada: validação clínica independente não comprovada.'); });
+      document.getElementById('calcAddToRxBtn').addEventListener('click', () => { evaluateCalculation(); showToast('Para emitir a receita, use a Receita por diagnóstico.'); });
       document.getElementById('calcClearRxBtn').addEventListener('click', renderPrescriptionText);
       document.getElementById('copyRxTextBtn').addEventListener('click', () => showToast('Emissão indisponível.'));
       document.getElementById('downloadRxTxtBtn').addEventListener('click', () => showToast('Emissão indisponível.'));
