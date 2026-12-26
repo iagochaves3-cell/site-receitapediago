@@ -664,7 +664,7 @@ document.addEventListener("keydown",function(e){
 
   </main>
 
-  <script src="base-corrigida.js?v=20261226"></script>
+  <script src="base-corrigida.js?v=20261226b"></script>
 <script>
     // =========================================================================
     // 1. DADOS EMBUTIDOS (SCHEMA, MOLDE, LEIA-ME E 1.007 REGISTROS COMPRIMIDOS)
@@ -1499,7 +1499,8 @@ document.addEventListener("keydown",function(e){
         if (isFinite(c.volumeMax)) S.volume = fx(c.volumeMin, c.volumeMax) + ' ' + (c.un || 'mL') + (isFinite(c.gotasMax) ? ' (' + fx(Math.round(c.gotasMin), Math.round(c.gotasMax)) + ' gotas)' : '');
         if (r.unica) S.linhas.push('Dose única');
         else if (r.ih) S.linhas.push('De ' + F(r.ih, 0) + ' em ' + F(r.ih, 0) + ' horas' + (c.tomadas > 1 ? ' · ' + c.tomadas + ' doses por dia' : ''));
-        else if (r.iht || r.ihn) S.linhas.push('Intervalo na fonte: ' + (typeof r.iht === 'string' ? r.iht : r.ihn));
+        else if (typeof r.iht === 'string') S.linhas.push('Intervalo na fonte: ' + r.iht);
+        else if (r.ihn) S.linhas.push('Intervalo: a ficha não traz número único; ver o texto da fonte');
         else avisos.push('Intervalo não estruturado: conferir o texto da fonte.');
         if (c.porDia && !semTomada) S.linhas.push('Total do dia: ' + fx(c.diaMin, c.diaMax) + ' ' + un);
         if (c.travouTomada) avisos.push('Dose limitada ao máximo por dose da fonte.');
