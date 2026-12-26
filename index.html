@@ -498,11 +498,11 @@ document.addEventListener("keydown",function(e){
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label for="calcWeightInput" class="block text-xs font-bold text-slate-700 mb-1">Peso Corporal (kg)</label>
-                <input id="calcWeightInput" type="number" step="0.1" min="0.5" max="120" value="" placeholder="Peso real aferido" class="w-full px-3 py-2 text-sm font-bold rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <input id="calcWeightInput" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="Peso real aferido" class="w-full px-3 py-2 text-sm font-bold rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500" />
               </div>
               <div>
                 <label for="calcAgeInput" class="block text-xs font-bold text-slate-700 mb-1">Idade da Criança</label>
-                <input id="calcAgeInput" type="number" step="1" min="0" value="" placeholder="Idade real" class="w-full px-3 py-2 text-sm font-bold rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <input id="calcAgeInput" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="Idade real" class="w-full px-3 py-2 text-sm font-bold rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500" />
               </div>
               <div>
                 <label for="calcAgeUnitSelect" class="block text-xs font-bold text-slate-700 mb-1">Unidade Etária</label>
@@ -2309,12 +2309,18 @@ document.addEventListener("keydown",function(e){
       '<p class="text-xs">Volume = dose ÷ concentração. Se alterar a dose ou a concentração, confirme novamente. Confira o resultado com a farmácia antes de medir ou administrar.</p>' +
       '<output id="clonidine-volume-result" class="block font-bold" aria-live="polite"></output></section>';
 
+    // Vírgula ou ponto como decimal. Texto fora do formato é recusado com aviso: nunca vira outro número (12,5 não vira 125).
+    function lerDecimal(txt) {
+      const s = String(txt === null || txt === undefined ? '' : txt).trim();
+      return /^\d+(?:[.,]\d+)?$/.test(s) ? parseFloat(s.replace(',', '.')) : NaN;
+    }
+
     function evaluateCalculation() {
       const sel = document.getElementById('calcSchemeSelect');
       const rec = ALL_RECORDS.find(r => r.id === sel.value);
       const card = document.getElementById('calcAuditCard');
       const pesoEl = document.getElementById('calcWeightInput') || document.getElementById('calcPeso');
-      const peso = pesoEl ? parseFloat(String(pesoEl.value).replace(',', '.')) : NaN;
+      const peso = pesoEl ? lerDecimal(pesoEl.value) : NaN;
       document.getElementById('calcAddToRxBtn').disabled = true;
 
       // 24/11/2026 (prompt mestre) — peso fora de 0 a 250 kg é rejeitado com erro visível; idade
@@ -2325,7 +2331,7 @@ document.addEventListener("keydown",function(e){
       const idadeEl = document.getElementById('calcAgeInput');
       const idadeUnEl = document.getElementById('calcAgeUnitSelect');
       const idadeTxt = idadeEl ? String(idadeEl.value).trim() : '';
-      const idadeNum = idadeTxt === '' ? NaN : parseFloat(idadeTxt.replace(',', '.'));
+      const idadeNum = lerDecimal(idadeTxt);
       const idadeInvalida = idadeTxt !== '' && (!isFinite(idadeNum) || idadeNum < 0);
       if (idadeEl) idadeEl.setAttribute('aria-invalid', idadeInvalida ? 'true' : 'false');
       const idadeDias = (idadeTxt === '' || idadeInvalida) ? null : idadeNum * ({anos: 365, meses: 30, dias: 1}[idadeUnEl ? idadeUnEl.value : 'anos'] || 365);
